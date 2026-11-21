@@ -10,7 +10,7 @@
 
 **20 Oct 2026.** This roll-up is the procedure for the next Windows host. It does not narrate the first mini. A new install clones `https://github.com/ronaldcturner/ngame-cm.git` once, into `Documents\ngame-cm`. Do not copy program files from another computer, and do not clone Classic (`ngame.git`) onto this PC.
 
-The steps below assume that clone already contains the scheduler, the lamp dashboard (four lines under **NGAME Operations**), and `ngame_notify.py`. Those pieces are in the working copy. They are not all on GitHub `main` yet. Do not point a test site at `git clone` until that working copy has been published. A machine that is already running must not `git pull`.
+The steps below assume that clone already contains the scheduler, the lamp dashboard (four lines under **NGAME Operations**), and `ngame_notify.py`. Those pieces are all on GitHub `main` (the repository was republished on 12 Nov 2026). A machine that is already running must not `git pull`.
 
 ---
 
@@ -226,14 +226,14 @@ Get-Location
 Get-Item .\quickbooks_config.example.json
 ```
 
-`Get-Location` should end in `\ngame-cm`. `Get-Item` should print a path to `quickbooks_config.example.json`, not an error. The repository is private. If Windows asks **Connect to GitHub** and offers **Sign in with your browser** or a code, choose **Sign in with your browser**. Sign in as the GitHub user who can open `ronaldcturner/ngame-cm`. The next browser page is **Authorize Git Credential Manager**. Click the green **Authorize** button. Do not cancel. The clone waits until that page finishes.
+`Get-Location` should end in `\ngame-cm`. `Get-Item` should print a path to `quickbooks_config.example.json`, not an error. The repository is public, so the clone should finish with no sign-in. If Windows still asks **Connect to GitHub** and offers **Sign in with your browser** or a code, choose **Sign in with your browser**. Sign in with any GitHub account. The next browser page is **Authorize Git Credential Manager**. Click the green **Authorize** button. Do not cancel. The clone waits until that page finishes.
 
 **If this fails**
 
 | You see | Do this |
 |---------|---------|
 | The term `env:USERPROFILE` is not recognized | The dollar sign before `env` was missing. Type `cd "$env:USERPROFILE\Documents"` with one `$` immediately before `env`. Stay in PowerShell. |
-| **Connect to GitHub** / Sign in with your browser or a code | The repository is private. Choose **Sign in with your browser**. Sign in as a GitHub user who can see `ronaldcturner/ngame-cm`. On **Authorize Git Credential Manager**, click the green **Authorize** button. Do not cancel. |
+| **Connect to GitHub** / Sign in with your browser or a code | The repository is public, so this prompt is optional. Choose **Sign in with your browser** and sign in with any GitHub account. On **Authorize Git Credential Manager**, click the green **Authorize** button. Do not cancel. |
 | Volume label syntax is incorrect | You are in Command Prompt, or the quotes are missing. Use PowerShell and the command above. |
 | `destination path 'ngame-cm' already exists` | Rename it (`Rename-Item ngame-cm ngame-cm-old`) and clone again. Do not clone into `Documents\ngame`. |
 | `Get-Item .\quickbooks_config.example.json` fails | You are not in the clone. `cd "$env:USERPROFILE\Documents\ngame-cm"`. |

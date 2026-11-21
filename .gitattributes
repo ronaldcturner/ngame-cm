@@ -1,0 +1,15 @@
+# Keep Windows launchers working no matter how a tester's Git is configured.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.vbs   text eol=crlf
+*.ps1   text eol=crlf
+
+# Keep Unix scripts working on macOS/Linux.
+*.sh      text eol=lf
+*.command text eol=lf
+
+# Never alter binary files.
+*.pdf   binary
+*.pptx  binary
+*.jpg   binary
+*.xlsx  binary

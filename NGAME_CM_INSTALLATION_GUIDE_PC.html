@@ -300,9 +300,8 @@ another computer, and do not clone Classic (<code>ngame.git</code>) onto
 this PC.</p>
 <p>The steps below assume that clone already contains the scheduler, the
 lamp dashboard (four lines under <strong>NGAME Operations</strong>), and
-<code>ngame_notify.py</code>. Those pieces are in the working copy. They
-are not all on GitHub <code>main</code> yet. Do not point a test site at
-<code>git clone</code> until that working copy has been published. A
+<code>ngame_notify.py</code>. Those pieces are all on GitHub
+<code>main</code> (the repository was republished on 12 Nov 2026). A
 machine that is already running must not <code>git pull</code>.</p>
 <hr />
 <h2 id="how-to-use-this-file-read-this-once">How to use this file (read
@@ -761,11 +760,12 @@ class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-
 <p><code>Get-Location</code> should end in <code>\ngame-cm</code>.
 <code>Get-Item</code> should print a path to
 <code>quickbooks_config.example.json</code>, not an error. The
-repository is private. If Windows asks <strong>Connect to
-GitHub</strong> and offers <strong>Sign in with your browser</strong> or
-a code, choose <strong>Sign in with your browser</strong>. Sign in as
-the GitHub user who can open <code>ronaldcturner/ngame-cm</code>. The
-next browser page is <strong>Authorize Git Credential Manager</strong>.
+repository is public, so the clone should finish with no sign-in. If
+Windows still asks <strong>Connect to GitHub</strong> and offers
+<strong>Sign in with your browser</strong> or a code, choose
+<strong>Sign in with your browser</strong>. Sign in with any GitHub
+account. The next browser page is
+<strong>Authorize Git Credential Manager</strong>.
 Click the green <strong>Authorize</strong> button. Do not cancel. The
 clone waits until that page finishes.</p>
 <p><strong>If this fails</strong></p>
@@ -790,11 +790,10 @@ immediately before <code>env</code>. Stay in PowerShell.</td>
 <tr>
 <td><strong>Connect to GitHub</strong> / Sign in with your browser or a
 code</td>
-<td>The repository is private. Choose <strong>Sign in with your
-browser</strong>. Sign in as a GitHub user who can see
-<code>ronaldcturner/ngame-cm</code>. On <strong>Authorize Git Credential
-Manager</strong>, click the green <strong>Authorize</strong> button. Do
-not cancel.</td>
+<td>The repository is public, so this prompt is optional. Choose
+<strong>Sign in with your browser</strong> and sign in with any GitHub
+account. On <strong>Authorize Git Credential Manager</strong>, click the
+green <strong>Authorize</strong> button. Do not cancel.</td>
 </tr>
 <tr>
 <td>Volume label syntax is incorrect</td>

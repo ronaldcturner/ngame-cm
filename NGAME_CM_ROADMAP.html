@@ -24,10 +24,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 </style>
 </head>
 <body>
-<p class="print-hint"><strong>Print / PDF:</strong> File → Print → Save as PDF. This is the storable copy of the kickoff roadmap. The live canvas beside chat remains the working checklist.</p>
+<p class="print-hint"><strong>Print / PDF:</strong> File → Print → Save as PDF. This is the current roadmap. The original kickoff canvas is no longer kept in step with it.</p>
 
 <h1>NGAME-CM — Development Roadmap</h1>
-<p><strong>Kickoff</strong> · 16 Sep 2026 · Decision state from NGAME-CM / appliance chats · WCARS 75 skipped</p>
+<p><strong>Kickoff</strong> · 16 Sep 2026 · <strong>Revised</strong> 2 Dec 2026 · Decision state from NGAME-CM / appliance chats · WCARS 75 skipped</p>
 <p>Continuous monitoring engine on a dedicated always-on host. Detector stays. Operations change. Claim matches what is running.</p>
 
 <table>
@@ -74,12 +74,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <p>The checkpoint that v1 is done is that 14-day soak plus the honest product sentence — not the arrival of webhooks. Do not wait for webhooks to declare v1 complete, and do not tell a customer that webhooks are what made CM real.</p>
 
 <h2>What stays vs what moves</h2>
+<p>A status panel, in this document, is the dashboard used as a status display, not as the start button. It is four lines under <strong>NGAME Operations</strong>: last run, last result, how many scheduled days succeeded in a row, and when the next run is due. “Panel” and “lines” are two names for the same thing, so “the four status lines” means the status panel. The FRP does not click to make the daily picture happen. Email and Text notices may also notify once the FRP turns them on; the status panel is what you see if you open the screen.</p>
 <p><strong>Classic NGAME — human-triggered daily sampler</strong></p>
 <p class="flow">FRP click → QBO snapshot → CPI / z / SCPI → Result files → FRP reads screen</p>
 <p><strong>NGAME-CM v1 — unattended daily sampler (same detector)</strong></p>
-<p class="flow">Clock → Scheduler + lock → QBO snapshot → CPI / z / SCPI → Journal + files → Lamp + (later) alert</p>
+<p class="flow">Clock → Scheduler + lock → QBO snapshot → CPI / z / SCPI → Journal + files → Status panel + (later) alert</p>
 <p>A lock, in this document, is a one-at-a-time rule: only one picture of the books may be in progress. If the scheduler is already pulling QuickBooks, a dashboard click or a second command must be refused. Without the lock, two pulls can run together and scramble the same day’s results. It is not a door lock and not encryption.</p>
-<p>A lamp, in this document, is the dashboard used as a status light, not as the start button. The FRP reads last run, last result, how many scheduled days succeeded in a row, and when the next run is due. They do not click to make the daily picture happen. Email (later) may also notify; the lamp is what you see if you open the screen.</p>
 <p>Source: current pipeline (<code>ngame_dual_mode.py</code>, dashboard subprocess launchers) vs planned CM orchestration. Detector boxes are the same code path.</p>
 <table>
 <thead><tr><th>Layer</th><th>Classic (today)</th><th>NGAME-CM v1</th></tr></thead>
@@ -88,8 +88,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <tr><td>Who starts a run</td><td>FRP green button (<code>app-simple.py</code> subprocess)</td><td>Scheduler. Button becomes consultant override.</td></tr>
 <tr><td>Host</td><td>Surveillance PC; dashboard auto-starts at login; PC may sleep</td><td>Dedicated always-on box; sleep disabled; services at boot</td></tr>
 <tr><td>Locking</td><td>In-memory Flask (web framework written in Python) lock only — CLI + dashboard can double-run</td><td>Cross-process file lock covering UI and scheduler</td></tr>
-<tr><td>Evidence it ran</td><td>FRP memory + matrix column / fraud JSON</td><td>Append-only run journal + last-run lamp</td></tr>
-<tr><td>Notify</td><td>FRP must open the local dashboard</td><td>Dashboard as lamp, then email (SMS later) on MEDIUM/HIGH and on miss</td></tr>
+<tr><td>Evidence it ran</td><td>FRP memory + matrix column / fraud JSON</td><td>Append-only run journal + last-run status panel</td></tr>
+<tr><td>Notify</td><td>FRP must open the local dashboard</td><td>Dashboard as status panel, then email (SMS later) on MEDIUM/HIGH and on miss</td></tr>
 <tr><td>Audit Log</td><td>FRP protocol in QBO UI (attribution unreliable — internal only)</td><td>Same. Not ingested.</td></tr>
 </tbody>
 </table>
@@ -102,7 +102,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <thead><tr><th>Phase</th><th>Outcome</th><th>Gate to next</th><th>Not in this phase</th></tr></thead>
 <tbody>
 <tr><td>0 · Claim freeze</td><td>This document / canvas. Monitoring not auditing. WCARS 75 skipped.</td><td>Language agreed; no code yet</td><td>Marketing copy beyond the product sentence</td></tr>
-<tr><td>1 · Unattended sampler</td><td>One scheduled successful snapshot per calendar day; lock; journal; dashboard lamp</td><td>14 consecutive scheduled successes, no FRP click</td><td>Hardware SKU, email, LAN auth, hourly cadence</td></tr>
+<tr><td>1 · Unattended sampler</td><td>One scheduled successful snapshot per calendar day; lock; journal; dashboard status panel</td><td>14 consecutive scheduled successes, no FRP click</td><td>Hardware SKU, email, LAN auth, hourly cadence</td></tr>
 <tr><td>2 · Notify</td><td>Push on MEDIUM/HIGH and on failed/missed run; FRP guide rewritten as exception response</td><td>Supervised alert test at a friendly site</td><td>SMS required; cloud portal</td></tr>
 <tr><td>3 · Appliance</td><td>Dedicated box, boot services (dashboard + Ollama + scheduler), sleep off, LAN URL + auth</td><td>Weeks of journal on that box, not a laptop</td><td>Hourly sampling; webhooks</td></tr>
 <tr><td>4 · Denser cadence</td><td>Phase II every N hours (6–12). Training still one column per calendar day.</td><td>API-quota and same-day semantics documented</td><td>Calling it real-time</td></tr>
@@ -142,7 +142,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <tr><td>run_hour_local</td><td>integer 0–23, consultant-chosen</td><td>After typical bookkeeper posting</td></tr>
 <tr><td>phase1_weekdays_only</td><td>true</td><td>Protect 30-day μ/σ</td></tr>
 <tr><td>phase2_every_calendar_day</td><td>true</td><td>Catch weekend/after-hours posts</td></tr>
-<tr><td>dashboard_is_launcher</td><td>true until lamp ships</td><td>Cut over in step 5, not step 1</td></tr>
+<tr><td>dashboard_is_launcher</td><td>true until the status panel ships</td><td>Cut over in step 5, not step 1</td></tr>
 </tbody>
 </table>
 <p>Shipped: <code>ngame_cm_config.json</code> + <code>ngame_cm_config.py</code>. Default timezone <code>America/Los_Angeles</code>, <code>run_hour_local</code> 18, <code>enabled</code> false.</p>
@@ -166,7 +166,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <thead><tr><th>File</th><th>Shape</th><th>Who reads it</th></tr></thead>
 <tbody>
 <tr><td><code>logs/ngame_runs.jsonl</code></td><td>One JSON object per attempt: utc_ts, local_date, phase, trigger (schedule|dashboard|cli), ok, exit_code, skipped_reason, matrix_days, risk</td><td>Consultant, soak evidence, later WCARS “it ran without you”</td></tr>
-<tr><td><code>logs/ngame_last_run.json</code></td><td>Latest record plus next_scheduled_local</td><td>Dashboard lamp; health check</td></tr>
+<tr><td><code>logs/ngame_last_run.json</code></td><td>Latest record plus next_scheduled_local</td><td>Dashboard status panel; health check</td></tr>
 </tbody>
 </table>
 <p>Write the journal from a single helper, <code>ngame_run_journal.py</code>, called after every attempt including skips and lock-busy. A skipped “already ran today” is success for uptime evidence, not a training day. A lock-busy from an overlapping dashboard click is not a missed schedule.</p>
@@ -189,13 +189,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <blockquote>macOS LaunchAgent / Windows service for the scheduler can wait until the soak host is chosen. For the first lab prove, a Terminal-kept process or a developer LaunchAgent on your machine is enough. Product installers come in phase 3.</blockquote>
 <p>Shipped: <code>ngame_scheduler.py</code>. <code>enabled</code> stays false, so a running scheduler <strong>idles</strong> (no QuickBooks pull). Lab: <code>python3 ngame_scheduler.py</code> (leave the Terminal open) or <code>python3 ngame_scheduler.py --once</code>. Unattended runs set <code>NGAME_UNATTENDED=1</code> so a dead refresh token is journaled as <code>reconnect_required</code> instead of opening a browser. Dual-mode stdout is appended to <code>logs/ngame_daily.log</code> when a pull actually happens.</p>
 
-<h3>Step 5 — Dashboard becomes a lamp — done (19 Sep 2026)</h3>
+<h3>Step 5 — Dashboard becomes a status panel — done (19 Sep 2026)</h3>
 <p>After the journal exists, the FRP view should answer four questions without a click: last run time, last result (LOW/MEDIUM/HIGH or FAIL), consecutive successful scheduled days, next scheduled time. Keep the green button as a labeled <strong>consultant override</strong> until Classic sites are migrated; hide it from FRP mode once <code>dashboard_is_launcher</code> is false.</p>
 <p>The dashboard already polls <code>/api/consolidated-dashboard</code>. Add last-run fields there from <code>ngame_last_run.json</code>. Do not require the FRP to watch live TTL output on a scheduled run. Live output stays for consultant diagnosis.</p>
-<p>Shipped: <code>cm_lamp</code> on <code>/api/consolidated-dashboard</code>. FRP operations panel shows last run, last result, scheduled-success streak, and next scheduled. The green button is labeled <strong>Consultant override</strong> while <code>dashboard_is_launcher</code> is true. Set that flag false to hide it in FRP mode. <code>enabled</code> is still false — the lamp shows dashes until a journal exists.</p>
+<p>Shipped: <code>cm_lamp</code> (the field name keeps the old word) on <code>/api/consolidated-dashboard</code>. FRP operations panel shows last run, last result, scheduled-success streak, and next scheduled. The green button is labeled <strong>Consultant override</strong> while <code>dashboard_is_launcher</code> is true. Set that flag false to hide it in FRP mode. <code>enabled</code> is still false — the status panel shows dashes until a journal exists.</p>
 
 <h3>Step 6 — Fourteen-day soak (software gate) — done (2 Dec 2026)</h3>
-<p>Pick a never-sleep host with a working Track A or Track B company. Enable the scheduler. Do not click the FRP button. Pass only if:</p>
+<p>Pick a never-sleep Windows PC with a working QuickBooks company. Enable the scheduler. Do not click the FRP button. Pass only if:</p>
 <table>
 <thead><tr><th>Evidence</th><th>Pass rule</th></tr></thead>
 <tbody>
@@ -210,15 +210,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <p>Shipped: <code>ngame_soak_check.py</code>. It reads <code>logs/ngame_runs.jsonl</code> and scores the five rules above. Exit 0 only when all five are evidenced. It does <strong>not</strong> start the soak and does <strong>not</strong> flip <code>enabled</code>.</p>
 <p><strong>Result, 2 Dec 2026.</strong> On the Geekom mini PC, the dedicated Windows host that is the appliance, <code>python ngame_soak_check.py</code> printed <code>gate: PASSED</code>. The scheduled-success streak was 59 against the 14 required, and the scheduler was <code>enabled: true</code>.</p>
 <p><strong>What the pass does and does not show.</strong> The test company’s ledger holds no live data yet. The soak proves the clock takes the picture by itself, night after night, with no FRP click. It does not prove that a real anomaly is caught, and no notice has been sent. The Phase 2 gate, a supervised alert test at a friendly site, is still open.</p>
-<p>How to run the soak, when a host is chosen:</p>
+<p>How the soak is run on the Windows host:</p>
 <ol>
-<li>Never-sleep machine, working Track A or Track B company.</li>
-<li>Set <code>"enabled": true</code> in <code>ngame_cm_config.json</code>.</li>
-<li><code>python3 ngame_scheduler.py</code> and leave it running.</li>
-<li>Do not click the FRP button. The dashboard is a lamp.</li>
+<li>A never-sleep Windows PC with a working QuickBooks company. The Geekom mini PC is this PC.</li>
+<li>Set <code>"enabled": true</code> in <code>ngame_cm_config.json</code> (Windows install guide, Step 31).</li>
+<li>The scheduler starts from the Startup folder at sign-in (Windows install guide, Step 27). To start it by hand, run <code>python ngame_scheduler.py</code> in PowerShell with <code>(.venv)</code> showing, and leave that window open.</li>
+<li>Do not click the FRP button. The dashboard is a status panel.</li>
 <li>Once during the window: start a dashboard or CLI run while the scheduler holds the lock — it must refuse (<code>lock_busy</code>).</li>
 <li>Once during the window: stop Ollama or unplug the network; the journal must record FAIL; the next scheduled day must recover without a click.</li>
-<li>After 14 consecutive scheduled successes: <code>python3 ngame_soak_check.py</code>. Mark this step completed only when that command prints <code>gate: PASSED</code>.</li>
+<li>After 14 consecutive scheduled successes: <code>python ngame_soak_check.py</code>. Mark this step completed only when that command prints <code>gate: PASSED</code>.</li>
 </ol>
 
 <h3>Step 7 — After the soak — in progress (2 Dec 2026)</h3>
@@ -244,7 +244,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <tr><td>2</td><td>Cross-process file lock on dashboard + CLI</td><td>completed</td></tr>
 <tr><td>3</td><td>Run journal + last-run JSON</td><td>completed</td></tr>
 <tr><td>4</td><td><code>ngame_scheduler.py</code> wrapping dual_mode</td><td>completed</td></tr>
-<tr><td>5</td><td>Dashboard last-run lamp; button → override</td><td>completed</td></tr>
+<tr><td>5</td><td>Dashboard last-run status panel; button → override</td><td>completed</td></tr>
 <tr><td>6</td><td>14-day unattended soak</td><td>completed — <code>gate: PASSED</code> 2 Dec 2026 (59 of 14)</td></tr>
 <tr><td>7</td><td>Alerts, appliance hardware, LAN auth, docs split</td><td>in progress — hardware, FRP guide, and Windows install guide done; notices built, not yet used; LAN login pending</td></tr>
 </tbody>

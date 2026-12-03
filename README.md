@@ -13,8 +13,7 @@ Audit Log, and it is **not** a formal audit.
 Follow the step-by-step guide. Do the steps in order and do not skip any:
 
 - [NGAME_CM_INSTALLATION_GUIDE_PC.md](NGAME_CM_INSTALLATION_GUIDE_PC.md)
-  (also available as [HTML](NGAME_CM_INSTALLATION_GUIDE_PC.html) and as a PDF
-  in this repository)
+  (also available as [HTML](NGAME_CM_INSTALLATION_GUIDE_PC.html))
 
 Clone **this** repository, `ngame-cm`, into its own folder:
 

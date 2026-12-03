@@ -10,7 +10,9 @@
 
 **20 Oct 2026.** This roll-up is the procedure for the next Windows host. It does not narrate the first mini. A new install clones `https://github.com/ronaldcturner/ngame-cm.git` once, into `Documents\ngame-cm`. Do not copy program files from another computer, and do not clone Classic (`ngame.git`) onto this PC.
 
-The steps below assume that clone already contains the scheduler, the lamp dashboard (four lines under **NGAME Operations**), and `ngame_notify.py`. Those pieces are all on GitHub `main` (the repository was republished on 12 Nov 2026). A machine that is already running must not `git pull`.
+**A word this guide uses.** The **status panel** is the part of the dashboard under **NGAME Operations**. It is four lines: **Last run**, **Last result**, **Scheduled successes**, and **Next scheduled**. Where the guide says “the four status lines,” it means the same thing. “Panel” and “lines” are two names for what you see on that page.
+
+The steps below assume that clone already contains the scheduler, the dashboard with its status panel (four lines under **NGAME Operations**), and `ngame_notify.py`. Those pieces are all on GitHub `main` (the repository was republished on 12 Nov 2026). A machine that is already running must not `git pull`.
 
 ---
 
@@ -21,6 +23,7 @@ The steps below assume that clone already contains the scheduler, the lamp dashb
 3. Do **not** open the Mac guide, the combined installation guide, `IMPLEMENTATION_GUIDE.md`, or `NGROK_COOKBOOK.md` while you are installing. ngrok is **in this file**.
 4. There are no “go do section X then return here” links. There is no Track A / Track B choice. There is no Mac column.
 5. Installing on a Mac is the other file. Reading this file on a Mac while the install happens on the Windows PC is fine.
+6. **The Python command.** Every command in this guide is written `python`. On the Windows PC, `python` is the right command once Step 3 is done, and Step 3 shows you how to check it. After Step 6, `(.venv)` shows in the prompt, and `python` always means this project’s Python. If a machine answers only to `python3`, stop at Step 3 and fix it there. Do not switch between `python` and `python3` partway through the install.
 
 **Where you read this guide**
 
@@ -30,7 +33,7 @@ When a step shows a block of commands, paste the whole block into PowerShell, or
 
 **The order you will follow**
 
-1. PowerShell → 2. Sleep off → 3. Python → 4. Git → 5. Clone → 6. Virtual environment → 7–8. Production keys → 9–12. ngrok → 13–17. One Connect click → 18. Sandbox leftovers → 19–21. Ollama → 22. CM config (still off) → 23–25. Dashboard lamp → 26–28. Scheduler (idles) → 29. Lock → 30. One consultant picture → 31. Arm the 14-day clock → 32. What you say to the FRP → 33. Leave-site checklist. After `gate: PASSED`, the FRP may turn on Email, Text, or both.
+1. PowerShell → 2. Sleep off → 3. Python → 4. Git → 5. Clone → 6. Virtual environment → 7–8. Production keys → 9–12. ngrok → 13–17. One Connect click → 18. Sandbox leftovers → 19–21. Ollama → 22. CM config (still off) → 23–25. Dashboard status panel → 26–28. Scheduler (idles) → 29. Lock → 30. One consultant picture → 31. Arm the 14-day clock → 32. What you say to the FRP → 33. Leave-site checklist. After `gate: PASSED`, the FRP may turn on Email, Text, or both.
 
 You will **not** finish the 14 days during the visit. You leave the clock running. You do not tell the site CM is done until a later run of `python ngame_soak_check.py` prints `gate: PASSED`.
 
@@ -40,7 +43,7 @@ You will **not** finish the 14 days during the visit. You leave the clock runnin
 
 NGAME-CM is automated ongoing snapshot surveillance. It notifies the FRP of meaningfully anomalous ledger-profile events. It does not see every QuickBooks save, does not ingest Audit Log, and does not perform a formal audit.
 
-Each night is recorded on this PC: `logs\ngame_last_run.json` and `NGAME_Fraud_Analysis.json`. The dashboard at `http://localhost:5001/dashboard` is the lamp. Under **NGAME Operations** it shows **Last run**, **Last result**, **Scheduled successes**, and **Next scheduled**. Nobody clicks to take the picture.
+Each night is recorded on this PC: `logs\ngame_last_run.json` and `NGAME_Fraud_Analysis.json`. The dashboard at `http://localhost:5001/dashboard` is the status panel. Under **NGAME Operations** it shows **Last run**, **Last result**, **Scheduled successes**, and **Next scheduled**. Nobody clicks to take the picture.
 
 With no training workbook in the folder, the same 6:00 PM clock adds one column each business day until 30 columns are on file. Saturday and Sunday during that build do not add a column. **Last result** in that period is OK or FAIL, not an anomaly grade. After the 30th business-day column, the clock stops adding columns and takes an anomaly picture every calendar day, weekends included.
 
@@ -68,14 +71,14 @@ This Windows mini PC (does not sleep)
 | This clone, Python, Ollama | This PC. Folder `Documents\ngame-cm` |
 | ngrok | This PC, **only** for the one Connect click. Then you stop it |
 | `quickbooks_config.json` | This PC. Secrets. Not in `ngame_cm_config.json` |
-| Dashboard page | `http://localhost:5001/dashboard` on **this** PC. Four lamp lines. No daily click. |
+| Dashboard page | `http://localhost:5001/dashboard` on **this** PC. Four status lines. No daily click. |
 | Bookkeeper / other PCs | **No NGAME install** |
 
 The process listens on `0.0.0.0:5001`. There is no login yet. Do not treat a LAN address as a feature. Do not port-forward it. The bookmark is localhost on this PC.
 
 Do not install by editing a Classic `Documents\ngame` folder or an NGAME-POC checkout. Clone **ngame-cm** into its own folder.
 
-Do not change extraction, CPI, z-score thresholds, or the 30-day window. Aligning the Ollama model name in Step 20 is allowed. Retuning the detector is not.
+Do not change extraction, CPI, z-score thresholds, or the 30-day window. Aligning the Ollama model name in Step 21 is allowed. Retuning the detector is not.
 
 | Task | You | FRP |
 |------|-----|-----|
@@ -101,6 +104,7 @@ The callback URL does not exist until Step 13 on this PC. You register it during
 - [ ] This is the **Windows mini PC** (Windows 10 or 11), not the bookkeeper PC, not a Mac, not the FRP’s laptop
 - [ ] It can stay plugged in and signed in
 - [ ] Stable internet
+- [ ] **At least 16 GB of RAM.** Step 21 measures it and picks the Ollama model from the number. Settings shows it now: **Settings → System → About → Installed RAM**. With less than 16 GB the install continues, but Step 21 sends you to the app owner before you pull any model.
 - [ ] You will use **Windows PowerShell**
 - [ ] Customer approved **read-only** API access to the **live** QBO company
 - [ ] **Production Client ID and Production Client Secret** — not required at Step 1. **Required before Step 16.** Step 16 stops you if `quickbooks_config.json` still contains `YOUR_INTUIT_CLIENT_ID` or `YOUR_INTUIT_CLIENT_SECRET`. Do not invent keys.
@@ -450,26 +454,31 @@ No trailing slash. https only.
 
 ## Step 15 — Put today’s callback on the Intuit Production Redirect URIs list
 
-Window A stays on the ngrok panel.
+Window A stays on the ngrok panel for this whole step.
 
-1. Sign in at [developer.intuit.com](https://developer.intuit.com) with the Audithentic **developer** account (not the customer’s QBO user). A Mac browser is fine. This page does not have to be on the mini PC. Leave Window A on the ngrok panel.
-2. Use the browser that retained the correct user mailbox, the one that already reached **My Apps**. A different browser does not have that mailbox. If the page says **Create new user** and no email appears in any corner, close it. Do not fill out that form. Open the browser that has the mailbox and go to [developer.intuit.com/app/developer/dashboard](https://developer.intuit.com/app/developer/dashboard).
-3. Open the NGAME app. Stay on **Production**, not Development.
-4. Open **Redirect URIs**.
-5. If today’s `https://…/callback` is already listed, do not add a duplicate.
-6. If it is not listed: **Add URI**, paste it, **Save**. Refresh and confirm it is still there.
+Two people work this step. **On-site IT** is the person at the mini PC. **App owner** is Ron, or his stand-in for the day, signed in to the Audithentic Intuit developer account. The owner does not need to be at the mini PC. Any computer with the right browser works, including a Mac.
 
-If you are not the owner, send that exact string and wait. Do not run Step 16 until it is listed.
+| # | Who | Does this | Expected result |
+|---|-----|-----------|-----------------|
+| 1 | On-site IT | Sends the owner today’s callback exactly as written into `redirect_uri` in Step 14 (`https://…/callback`). Leaves Window A on the ngrok panel. | The owner has the exact string. Window A is still the panel. |
+| 2 | App owner | In the browser that already reached **My Apps**, signs in at [developer.intuit.com](https://developer.intuit.com) with the Audithentic **developer** account. Not the customer’s QBO user. | **My Apps** is showing. The page does not show **Create new user**. |
+| 3 | App owner | Opens the NGAME app and selects **Production**. Not Development. | The page shows **Production**. |
+| 4 | App owner | Opens **Redirect URIs** and looks for today’s callback. | Either today’s callback is listed (go to row 6), or it is not (go to row 5). |
+| 5 | App owner | Selects **Add URI**, pastes today’s callback, and selects **Save**. Refreshes the page. | Today’s callback is on the **Production** list after the refresh. |
+| 6 | App owner | Tells On-site IT that the callback is listed. Does not add a second copy if it was already there. | On-site IT has the owner’s “listed” message. |
+| 7 | On-site IT | Confirms that Window A is still the ngrok panel, that `redirect_uri` in `quickbooks_config.json` matches the callback, and that `YOUR_INTUIT_CLIENT_ID` and `YOUR_INTUIT_CLIENT_SECRET` are no longer in the file. | All three are true. Step 16 can start. |
+
+On-site IT: do not start Step 16 until row 6 is done and row 7 is true.
 
 **If this fails**
 
 | You see | Do this |
 |---------|---------|
-| **Create new user**, and no email in any corner | This browser does not have the correct user mailbox. Close the form. Open the browser that retained that mailbox, then open the dashboard address. |
-| You added it under Development | Add it on the **Production** list. |
-| Owner is not reachable | Stop. Keep Window A up if you can. If you must stop ngrok, resume at Step 13 later. If the host changed, redo Steps 14 and 15. |
+| App owner, row 2: **Create new user**, and no email in any corner | This browser does not have the correct user mailbox. Close the form. Do not fill it out. Open the browser that retained the mailbox, then go to [developer.intuit.com/app/developer/dashboard](https://developer.intuit.com/app/developer/dashboard). |
+| App owner, row 5: you added it under Development | Add it on the **Production** list. |
+| On-site IT: the owner is not reachable | Stop. Keep Window A up if you can. If you must stop ngrok, resume at Step 13 later. If the Forwarding host changed, redo Steps 14 and 15. |
 
-**Done when:** Today’s callback is on the Production list, JSON matches it, and Window A is still the panel. Do not start Step 16 while `YOUR_INTUIT_CLIENT_ID` or `YOUR_INTUIT_CLIENT_SECRET` is still in `quickbooks_config.json`.
+**Done when:** Rows 1 to 7 are complete. Today’s callback is on the Production list, `redirect_uri` matches it, and Window A is still the panel.
 
 ---
 
@@ -581,7 +590,7 @@ If the files are absent, nothing happens. Continue.
 
 ## Step 20 — Install Ollama
 
-Ollama stays on this PC. Training (under 30 matrix columns) does not need it. Phase II does. If Ollama is down in Phase II, the scheduler records `ollama_unavailable` and does not invent a fraud result. Install it now. This download is the Ollama program. It does not ask for a model size. The size is the model name you pull in Step 21.
+Ollama stays on this PC. Training (under 30 matrix columns) does not need it. Phase II does. If Ollama is down in Phase II, the scheduler records `ollama_unavailable` and does not invent a fraud result. Install it now. This download is the Ollama program. It does not ask for a model size, and it is the same program on every PC. The model is a separate download, and the PC’s RAM decides which one. Step 21 measures the RAM first.
 
 1. Open [ollama.com/download](https://ollama.com/download). Select **Windows**.
 2. Copy the install command on that screen. It is the line that starts with `irm`.
@@ -614,25 +623,46 @@ ollama list
 
 ## Step 21 — Pull the model and align the name
 
-Pull **`llama2:7b`** on this mini PC unless Settings shows about 16 GB of RAM. This GEEKOM does. Pull **`llama3.1:8b`**. A large free disk is not a reason to pull a model larger than that. A model that does not fit in memory can freeze the PC. This is not a change to CPI or z thresholds.
+The model has to fit in this PC’s memory. A model that does not fit can freeze the PC. Free disk space does not change that, so a large disk is not a reason to pull a bigger model. Choosing the model is one measurement and one table. This is not a change to CPI or z thresholds.
+
+1. **Measure the RAM.** In a PowerShell window, paste this one line:
+
+```powershell
+[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+```
+
+   It prints a whole number of gigabytes. Windows reports slightly less than the size on the box, so a 16 GB PC may print **15** or **16**. Write the number down.
+
+2. **Find your row.** Use the number from item 1. Use the first row that fits.
+
+| RAM printed | Model tag to pull | Edit `ngame_llm_analysis_agent.py`? | What to do |
+|-------------|-------------------|--------------------------------------|------------|
+| **15 or more** | `llama3.1:8b` | **No.** The file already uses this tag. Leave it alone. | Go to item 3. |
+| **8 to 14** | `llama2:7b` | **Yes.** Item 5 shows how. | Tell the app owner before you pull. The model decides what the written verdicts say, so the owner needs to know which one this site runs. Then go to item 3. |
+| **Under 8** | None | No | **Stop.** This PC cannot run the model. Tell the app owner. Steps 22 to 33 do not work without a model. |
+
+3. **Pull the model.** Use the tag from your row. The block below shows the 15-or-more case. If your row said `llama2:7b`, type that tag in place of `llama3.1:8b`.
 
 ```powershell
 ollama pull llama3.1:8b
 ollama list
 ```
 
-Leave `ngame_llm_analysis_agent.py` alone. Do not type anything from that file at the PowerShell prompt.
+   The pull downloads several gigabytes and can take several minutes. Let it finish. `ollama list` then shows one row with the tag you pulled.
 
-If Settings shows less than about 16 GB, pull `llama2:7b` instead. Then open `ngame_llm_analysis_agent.py` in Notepad and change the quoted model tag to `llama2:7b`.
+4. **If your row said 15 or more:** leave `ngame_llm_analysis_agent.py` alone. Do not type anything from that file at the PowerShell prompt. Go to Step 22.
+
+5. **If your row said 8 to 14:** run `notepad .\ngame_llm_analysis_agent.py`. Find the line `self.model_name = "llama3.1:8b"`. Change only the text between the quotes to `llama2:7b`. Save the file and close Notepad. Go to Step 22.
 
 **If this fails**
 
 | You see | Do this |
 |---------|---------|
-| PC freezes | Close browsers. Pull `gemma2:2b` instead, and change the quoted model tag in `ngame_llm_analysis_agent.py` to that same name. |
+| PC freezes | Close browsers. Tell the app owner. Pull `gemma2:2b` instead, and change the quoted model tag in `ngame_llm_analysis_agent.py` to that same name. |
+| The RAM line prints nothing or an error | Open **Settings → System → About**. Read **Installed RAM** and use that number in item 2. |
 | **The term 'self.model_name' is not recognized** | You typed a line from the Python file. It is not a PowerShell command. Leave the file alone and continue. |
 
-**Done when:** The NAME column from `ollama list` is `llama3.1:8b`.
+**Done when:** The NAME column from `ollama list` is the tag from your row in item 2, and the model tag in `ngame_llm_analysis_agent.py` is the same tag. For the 15-or-more row, both are `llama3.1:8b`.
 
 Do not set `email_enabled` to true in `ngame_management_warning_agent.py`. It defaults to false. Leave it false. Mail is not this install.
 
@@ -677,7 +707,7 @@ Notepad opens the file that is already there. Set the site’s zone and an hour 
 
 ## Step 23 — Start the dashboard by hand once
 
-The page is the lamp. Empty lines are normal on the first open. Do not click a run button.
+The page is the status panel. Empty lines are normal on the first open. Do not click a run button.
 
 1. Stop Window B if `run_data_extraction.py` is still running (Ctrl+C). OAuth is already saved.
 2. In PowerShell, `(.venv)` active:
@@ -709,7 +739,18 @@ python app-simple.py
 
 ## Step 24 — Put the dashboard in the Startup folder
 
-After you sign in, Windows runs the shortcuts in the Startup folder. This step puts one there so the dashboard starts by itself. In File Explorer, open `Documents\ngame-cm`. Double-click the file named **start-dashboard**. Its Type is **Windows Batch File**. Explorer does not show the `.bat` ending. The shortcut that stays in Startup is named **NGAME Dashboard**. It points at **start-dashboard-silent**, which stays in `Documents\ngame-cm` and starts that same page with no window. The dashboard does not use Windows Task Scheduler.
+After you sign in, Windows runs the shortcuts in the Startup folder. This step puts one there so the dashboard starts by itself. The dashboard does not use Windows Task Scheduler.
+
+Two files in `Documents\ngame-cm` do the work:
+
+| File | What it does |
+|------|--------------|
+| **start-dashboard** | Starts the dashboard. Its Type in File Explorer is **Windows Batch File**. Explorer does not show the `.bat` ending. You double-click it once, in item 2, to test. |
+| **start-dashboard-silent** | Starts that same page with no window. The Startup shortcut points at this file. It stays in `Documents\ngame-cm`. |
+
+The shortcut that stays in Startup is named **NGAME Dashboard**.
+
+1. **Check the files in PowerShell.** Paste the four lines below. They only check and prepare. You do not run the dashboard with them.
 
 ```powershell
 cd "$env:USERPROFILE\Documents\ngame-cm"
@@ -718,12 +759,16 @@ Get-Item .\start-dashboard-silent.vbs
 New-Item -ItemType Directory -Force -Path ".\logs" | Out-Null
 ```
 
-1. In File Explorer, open `Documents\ngame-cm`. Double-click **start-dashboard**. The Type column says **Windows Batch File**. Explorer does not show `.bat`.
-2. If Windows asks **Do you want to allow public and private networks to access this app?** for Python, click **Cancel**. This is the same question as Step 23. The program name may be `pythonw.exe`.
-3. Wait about 15 seconds. Open **http://localhost:5001/dashboard** in Chrome.
-4. The page is up because **start-dashboard** is still running, with no window. Stop it: press **Ctrl+Shift+Esc**. In Task Manager, find **pythonw.exe** (it may be listed as Python). Select it and choose **End task**. Refresh Chrome. The page should fail to load. That means the test stopped.
-5. Turn **Caps Lock** off. Press the Windows key and a lowercase **r**. A small **Run** box appears. Type `shell:startup` and press Enter. You should see the Ollama shortcut in that folder. If you see a blue **Start** button and a timer, that is a screen recorder. Close it. Do not click **Start**.
-6. In the `Documents\ngame-cm` window, right-click **start-dashboard-silent**. Click **Show more options**. Click **Create shortcut**. A shortcut appears in that same folder. Copy that shortcut into the Startup folder, next to the Ollama shortcut. Name the Startup copy **NGAME Dashboard**. Leave the original **start-dashboard-silent** file in `Documents\ngame-cm`. Do not copy that file itself into Startup. If a copy of the file is already in Startup, delete that copy.
+   - `Get-Item` prints one line for each file. You should see both file names listed. Red error text means you are not in `Documents\ngame-cm`.
+   - `New-Item` creates the `logs` folder, where the dashboard writes its log files. If the folder already exists it does nothing. It prints nothing either way.
+
+   Go on when both files are listed and there is no red text.
+2. In File Explorer, open `Documents\ngame-cm`. Double-click **start-dashboard**.
+3. If Windows asks **Do you want to allow public and private networks to access this app?** for Python, click **Cancel**. This is the same question as Step 23. The program name may be `pythonw.exe`.
+4. Wait about 15 seconds. Open **http://localhost:5001/dashboard** in Chrome.
+5. The page is up because **start-dashboard** is still running, with no window. Stop it: press **Ctrl+Shift+Esc**. In Task Manager, find **pythonw.exe** (it may be listed as Python). Select it and choose **End task**. Refresh Chrome. The page should fail to load. That means the test stopped.
+6. Turn **Caps Lock** off. Press the Windows key and a lowercase **r**. A small **Run** box appears. Type `shell:startup` and press Enter. You should see the Ollama shortcut in that folder. If you see a blue **Start** button and a timer, that is a screen recorder. Close it. Do not click **Start**.
+7. In the `Documents\ngame-cm` window, right-click **start-dashboard-silent**. Click **Show more options**. Click **Create shortcut**. A shortcut appears in that same folder. Copy that shortcut into the Startup folder, next to the Ollama shortcut. Name the Startup copy **NGAME Dashboard**. Leave the original **start-dashboard-silent** file in `Documents\ngame-cm`. Do not copy that file itself into Startup. If a copy of the file is already in Startup, delete that copy.
 
 **If this fails**
 
@@ -756,7 +801,7 @@ This is a Windows sign-out, or a full **Restart**. A Restart is enough. Windows 
 |---------|---------|
 | Page does not load | Shortcut **Target** in `shell:startup` must be `…\Documents\ngame-cm\start-dashboard-silent.vbs`. Read `logs\dashboard.err.log`. |
 
-**Done when:** After a Windows **Restart**, **http://localhost:5001/dashboard** loads in Chrome with no PowerShell window. The four lamp lines are on the page.
+**Done when:** After a Windows **Restart**, **http://localhost:5001/dashboard** loads in Chrome with no PowerShell window. The four status lines are on the page.
 
 ---
 
@@ -828,7 +873,7 @@ This is a Windows sign-out, or a full **Restart**. A Restart is enough. Windows 
 2. After the desktop is back, wait about 45 seconds.
 3. Open `Documents\ngame-cm\logs\scheduler.log`. File Explorer may show **Start backup** at the left of the address bar even after you are inside the logs folder. That is Windows offering to back up folders. Do not click it. The folder is the right one when the address bar ends in `ngame-cm\logs` and you see four files: **dashboard**, **dashboard.err**, **scheduler**, and **scheduler.err**. The Type column says **Text Document**. Explorer does not show the `.log` ending, so **scheduler** is `scheduler.log`.
 4. It should show **enabled=False**, **enabled is false — will idle until soak turns it on.**, and **polling every 60s**. That polling line is expected here. The Startup shortcut keeps the scheduler running, with no window. Do not press Ctrl+C. There is nothing to stop.
-5. Open **http://localhost:5001/dashboard** in Chrome. It should load with no PowerShell window. The four lamp lines are on the page. If Windows asks **Do you want to allow public and private networks to access this app?**, click **Cancel**.
+5. Open **http://localhost:5001/dashboard** in Chrome. It should load with no PowerShell window. The four status lines are on the page. If Windows asks **Do you want to allow public and private networks to access this app?**, click **Cancel**.
 
 **If this fails**
 
@@ -839,7 +884,7 @@ This is a Windows sign-out, or a full **Restart**. A Restart is enough. Windows 
 | A window pops up, shows a little activity, then goes blank | That window is **start-scheduler**. Leave it open. The lines are not on that window. They are in `Documents\ngame-cm\logs`, in the file named **scheduler**. Its Type is **Text Document**. |
 | The log shows a QuickBooks pull | `enabled` is true too early. Set it false, end `pythonw.exe`, sign in again. |
 
-**Done when:** After a Windows **Restart**, `scheduler.log` shows **enabled=False**, the idle line, and **polling every 60s**, and **http://localhost:5001/dashboard** loads in Chrome with no PowerShell window. The four lamp lines are on the page. No Windows question is required.
+**Done when:** After a Windows **Restart**, `scheduler.log` shows **enabled=False**, the idle line, and **polling every 60s**, and **http://localhost:5001/dashboard** loads in Chrome with no PowerShell window. The four status lines are on the page. No Windows question is required.
 
 ---
 
@@ -1013,7 +1058,7 @@ Check these before you leave. The fourteen days may still be running.
 2. [ ] The clone is `Documents\ngame-cm`. Classic `Documents\ngame` and NGAME-POC were not modified.
 3. [ ] `quickbooks_config.json` has production tokens and `realm_id`. `ngame_cm_config.json` has no secrets.
 4. [ ] Timezone and `run_hour_local` match the site. Both phase flags are still true.
-5. [ ] After a fresh sign-in, `http://localhost:5001/dashboard` loads and shows the four lamp lines. Startup starts the dashboard and the scheduler with no window. Two process IDs for each script are normal.
+5. [ ] After a fresh sign-in, `http://localhost:5001/dashboard` loads and shows the four status lines. Startup starts the dashboard and the scheduler with no window. Two process IDs for each script are normal.
 6. [ ] Nothing in Task Scheduler runs `ngame_dual_mode.py`.
 7. [ ] The lock test refused a second run (Step 29) before the clock was armed.
 8. [ ] One live picture succeeded before the clock was armed (Step 30). Detector files were not retuned.
@@ -1045,7 +1090,7 @@ The engine does not use a phone number to send email. **Save** writes the two de
 
 Neither value is stored in `ngame_cm_config.json`. The Twilio number the text is sent **from** is `twilio_from` in the secrets file below. The FRP does not type that number.
 
-A message goes out only after that night’s picture is finished, and only when the result is MEDIUM or HIGH, or the night failed. A quiet night sends nothing. A weekend skip sends nothing. A night that was already finished sends nothing. The four lamp lines stay on the dashboard either way.
+A message goes out only after that night’s picture is finished, and only when the result is MEDIUM or HIGH, or the night failed. A quiet night sends nothing. A weekend skip sends nothing. A night that was already finished sends nothing. The four status lines stay on the dashboard either way.
 
 The mailbox password is not on this screen and not in `ngame_cm_config.json`. The installer writes it once, in a file that is never committed:
 

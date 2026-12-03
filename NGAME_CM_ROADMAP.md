@@ -207,7 +207,7 @@ The dashboard already polls `/api/consolidated-dashboard`. Add last-run fields t
 
 Shipped: `cm_lamp` on `/api/consolidated-dashboard` (last run, last result, scheduled-success streak, next scheduled). FRP operations panel shows those four fields. The green button is labeled **Consultant override**. It stays visible while `dashboard_is_launcher` is true; set that flag false to hide it in FRP mode. `enabled` is still false — the lamp will show dashes until a journal exists.
 
-### Step 6 — Fourteen-day soak (software gate) — tooling ready (19 Sep 2026); gate pending
+### Step 6 — Fourteen-day soak (software gate) — done (2 Dec 2026)
 
 Pick a never-sleep host with a working Track A or Track B company. Enable the scheduler. Do not click the FRP button. Pass only if:
 
@@ -221,7 +221,11 @@ Pick a never-sleep host with a working Track A or Track B company. Enable the sc
 
 This step cannot be completed in a coding session. The 14-day clock is calendar evidence on a never-sleep host.
 
-Shipped: `ngame_soak_check.py`. It reads `logs/ngame_runs.jsonl` and scores the five rules above. Exit 0 only when all five are evidenced. It does **not** start the soak and does **not** flip `enabled`. Lab run today: checker reports **NOT PASSED** (no journal yet; `enabled` is still false).
+Shipped: `ngame_soak_check.py`. It reads `logs/ngame_runs.jsonl` and scores the five rules above. Exit 0 only when all five are evidenced. It does **not** start the soak and does **not** flip `enabled`.
+
+**Result, 2 Dec 2026.** On the Geekom mini PC, the dedicated Windows host that is the appliance, `python ngame_soak_check.py` printed `gate: PASSED`. The scheduled-success streak was 59 against the 14 required, and the scheduler was `enabled: true`.
+
+**What the pass does and does not show.** The test company’s ledger holds no live data yet. The soak proves the clock takes the picture by itself, night after night, with no FRP click. It does not prove that a real anomaly is caught, and no notice has been sent. The Phase 2 gate, a supervised alert test at a friendly site, is still open.
 
 How to run the soak, when a host is chosen:
 
@@ -233,9 +237,19 @@ How to run the soak, when a host is chosen:
 6. Once during the window: stop Ollama or unplug the network; the journal must record FAIL; the next scheduled day must recover without a click.
 7. After 14 consecutive scheduled successes: `python3 ngame_soak_check.py`. Mark this step completed only when that command prints `gate: PASSED`.
 
-### Step 7 — Only after soak — pending
+### Step 7 — After the soak — in progress (2 Dec 2026)
 
-Then, and not as a bundle with steps 2–5: (a) email on MEDIUM/HIGH and FAIL, (b) hardware SKU + UPS + sleep policy, (c) bind already is `0.0.0.0:5001` so add dashboard auth before treating LAN as a feature, (d) FRP_OPERATIONS_GUIDE rewritten from “click daily” to “respond to notices; Audit Log still in QBO,” (e) IG split Classic vs Appliance. Hourly cadence is still later.
+The soak gate has passed (Step 6), so this step is open. It is five separate items, not one bundle, and not part of steps 2–5. Status on 2 Dec 2026:
+
+| Item | Status | What remains |
+|------|--------|--------------|
+| (a) Notices on MEDIUM, HIGH, and FAIL | **Built, not yet used.** Email and Text switches are on the dashboard, both off. `ngame_notify.py` sends after a night is journaled. | A supervised alert test at a friendly site. The test company has no live data, so no notice has ever been sent. |
+| (b) Hardware, UPS, sleep policy | **Done.** The Geekom mini PC is the appliance. It runs on a UPS. Sleep is set to Never (Windows install guide, Step 2). | Nothing. |
+| (c) Dashboard login before the LAN is a feature | **Not done.** The dashboard listens on `0.0.0.0:5001` and has no login. The Windows guide tells the installer not to port-forward it and to use `localhost` only. | Add a login before anyone is told to open the page from another computer. |
+| (d) FRP guide rewritten from “click daily” to “respond to notices; Audit Log still in QBO” | **Not done.** `FRP_OPERATIONS_GUIDE.md` (24 Oct 2026) is a draft in the new voice. It has not been reviewed or issued. | Review it, then issue it to the FRP. |
+| (e) Install guide split, Classic versus Appliance | **Done for Windows.** `NGAME_CM_INSTALLATION_GUIDE_PC.md` is the only authority for a Windows install. The older `IMPLEMENTATION_GUIDE` is set aside as obsolete. | The Mac guide is out of date. A Mac install is not yet supported. |
+
+Hourly cadence is still later.
 
 ### First-steps checklist
 
@@ -247,8 +261,8 @@ Then, and not as a bundle with steps 2–5: (a) email on MEDIUM/HIGH and FAIL, (
 | 3 | Run journal + last-run JSON | completed |
 | 4 | `ngame_scheduler.py` wrapping dual_mode | completed |
 | 5 | Dashboard last-run lamp; button → override | completed |
-| 6 | 14-day unattended soak | tooling ready — gate pending |
-| 7 | Alerts, appliance hardware, LAN auth, docs split | pending |
+| 6 | 14-day unattended soak | completed — `gate: PASSED` 2 Dec 2026 (59 of 14) |
+| 7 | Alerts, appliance hardware, LAN auth, docs split | in progress — hardware and Windows install guide done; notices built, not yet used; LAN login and FRP guide pending |
 
 ---
 

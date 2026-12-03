@@ -194,7 +194,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <p>The dashboard already polls <code>/api/consolidated-dashboard</code>. Add last-run fields there from <code>ngame_last_run.json</code>. Do not require the FRP to watch live TTL output on a scheduled run. Live output stays for consultant diagnosis.</p>
 <p>Shipped: <code>cm_lamp</code> on <code>/api/consolidated-dashboard</code>. FRP operations panel shows last run, last result, scheduled-success streak, and next scheduled. The green button is labeled <strong>Consultant override</strong> while <code>dashboard_is_launcher</code> is true. Set that flag false to hide it in FRP mode. <code>enabled</code> is still false — the lamp shows dashes until a journal exists.</p>
 
-<h3>Step 6 — Fourteen-day soak (software gate) — tooling ready (19 Sep 2026); gate pending</h3>
+<h3>Step 6 — Fourteen-day soak (software gate) — done (2 Dec 2026)</h3>
 <p>Pick a never-sleep host with a working Track A or Track B company. Enable the scheduler. Do not click the FRP button. Pass only if:</p>
 <table>
 <thead><tr><th>Evidence</th><th>Pass rule</th></tr></thead>
@@ -207,7 +207,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 </tbody>
 </table>
 <p>This step cannot be completed in a coding session. The 14-day clock is calendar evidence on a never-sleep host.</p>
-<p>Shipped: <code>ngame_soak_check.py</code>. It reads <code>logs/ngame_runs.jsonl</code> and scores the five rules above. Exit 0 only when all five are evidenced. It does <strong>not</strong> start the soak and does <strong>not</strong> flip <code>enabled</code>. Lab run today: checker reports <strong>NOT PASSED</strong> (no journal yet; <code>enabled</code> is still false).</p>
+<p>Shipped: <code>ngame_soak_check.py</code>. It reads <code>logs/ngame_runs.jsonl</code> and scores the five rules above. Exit 0 only when all five are evidenced. It does <strong>not</strong> start the soak and does <strong>not</strong> flip <code>enabled</code>.</p>
+<p><strong>Result, 2 Dec 2026.</strong> On the Geekom mini PC, the dedicated Windows host that is the appliance, <code>python ngame_soak_check.py</code> printed <code>gate: PASSED</code>. The scheduled-success streak was 59 against the 14 required, and the scheduler was <code>enabled: true</code>.</p>
+<p><strong>What the pass does and does not show.</strong> The test company’s ledger holds no live data yet. The soak proves the clock takes the picture by itself, night after night, with no FRP click. It does not prove that a real anomaly is caught, and no notice has been sent. The Phase 2 gate, a supervised alert test at a friendly site, is still open.</p>
 <p>How to run the soak, when a host is chosen:</p>
 <ol>
 <li>Never-sleep machine, working Track A or Track B company.</li>
@@ -219,8 +221,19 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <li>After 14 consecutive scheduled successes: <code>python3 ngame_soak_check.py</code>. Mark this step completed only when that command prints <code>gate: PASSED</code>.</li>
 </ol>
 
-<h3>Step 7 — Only after soak — pending</h3>
-<p>Then, and not as a bundle with steps 2–5: (a) email on MEDIUM/HIGH and FAIL, (b) hardware SKU + UPS + sleep policy, (c) bind already is <code>0.0.0.0:5001</code> so add dashboard auth before treating LAN as a feature, (d) FRP_OPERATIONS_GUIDE rewritten from “click daily” to “respond to notices; Audit Log still in QBO,” (e) IG split Classic vs Appliance. Hourly cadence is still later.</p>
+<h3>Step 7 — After the soak — in progress (2 Dec 2026)</h3>
+<p>The soak gate has passed (Step 6), so this step is open. It is five separate items, not one bundle, and not part of steps 2–5. Status on 2 Dec 2026:</p>
+<table>
+<thead><tr><th>Item</th><th>Status</th><th>What remains</th></tr></thead>
+<tbody>
+<tr><td>(a) Notices on MEDIUM, HIGH, and FAIL</td><td><strong>Built, not yet used.</strong> Email and Text switches are on the dashboard, both off. <code>ngame_notify.py</code> sends after a night is journaled.</td><td>A supervised alert test at a friendly site. The test company has no live data, so no notice has ever been sent.</td></tr>
+<tr><td>(b) Hardware, UPS, sleep policy</td><td><strong>Done.</strong> The Geekom mini PC is the appliance. It runs on a UPS. Sleep is set to Never (Windows install guide, Step 2).</td><td>Nothing.</td></tr>
+<tr><td>(c) Dashboard login before the LAN is a feature</td><td><strong>Not done.</strong> The dashboard listens on <code>0.0.0.0:5001</code> and has no login. The Windows guide tells the installer not to port-forward it and to use <code>localhost</code> only.</td><td>Add a login before anyone is told to open the page from another computer.</td></tr>
+<tr><td>(d) FRP guide rewritten from “click daily” to “respond to notices; Audit Log still in QBO”</td><td><strong>Not done.</strong> <code>FRP_OPERATIONS_GUIDE.md</code> (24 Oct 2026) is a draft in the new voice. It has not been reviewed or issued.</td><td>Review it, then issue it to the FRP.</td></tr>
+<tr><td>(e) Install guide split, Classic versus Appliance</td><td><strong>Done for Windows.</strong> <code>NGAME_CM_INSTALLATION_GUIDE_PC.md</code> is the only authority for a Windows install. The older <code>IMPLEMENTATION_GUIDE</code> is set aside as obsolete.</td><td>The Mac guide is out of date. A Mac install is not yet supported.</td></tr>
+</tbody>
+</table>
+<p>Hourly cadence is still later.</p>
 
 <h3>First-steps checklist</h3>
 <table>
@@ -232,8 +245,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <tr><td>3</td><td>Run journal + last-run JSON</td><td>completed</td></tr>
 <tr><td>4</td><td><code>ngame_scheduler.py</code> wrapping dual_mode</td><td>completed</td></tr>
 <tr><td>5</td><td>Dashboard last-run lamp; button → override</td><td>completed</td></tr>
-<tr><td>6</td><td>14-day unattended soak</td><td>tooling ready — gate pending</td></tr>
-<tr><td>7</td><td>Alerts, appliance hardware, LAN auth, docs split</td><td>pending</td></tr>
+<tr><td>6</td><td>14-day unattended soak</td><td>completed — <code>gate: PASSED</code> 2 Dec 2026 (59 of 14)</td></tr>
+<tr><td>7</td><td>Alerts, appliance hardware, LAN auth, docs split</td><td>in progress — hardware and Windows install guide done; notices built, not yet used; LAN login and FRP guide pending</td></tr>
 </tbody>
 </table>
 

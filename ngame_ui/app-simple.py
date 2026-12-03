@@ -950,4 +950,5 @@ if __name__ == '__main__':
     
     # Run the application
     # Disable the auto-reloader to avoid repeated restarts in terminals.
-    app.run(debug=True, host='0.0.0.0', port=5001, use_reloader=False)
+    # Debug mode is off: it serves an interactive debugger to anyone who can reach this port.
+    app.run(debug=False, host='0.0.0.0', port=5001, use_reloader=False)

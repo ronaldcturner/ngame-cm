@@ -15,7 +15,7 @@
 | **Designated contact** | MEDIUM or HIGH — accounting or leadership review |
 | **NGAME technical contact** | The computer is dark, the page will not load, QuickBooks needs reconnecting |
 
-Fill in the names on the card at the end before you post it by the computer.
+Fill in the two name lines in this guide, **Designated contact** and **Technical contact**, before you post it by the computer.
 
 ---
 
@@ -66,7 +66,7 @@ FAIL means the picture did not finish. It is not a new fraud reading.
 
 ## Email and text
 
-Under **Notifications**, Email and Text start off. After the proving run, you may turn on one or both, type the destination, and click **Save**.
+Under **Notifications**, Email and Text start off. After your NGAME technical contact tells you the 14-night check has passed, you may turn on one or both, type the destination, and click **Save**.
 
 - Email uses the address you typed.
 - Text uses the mobile number you typed.
@@ -92,11 +92,11 @@ NGAME does not accuse anyone. A warning means the picture is far from this organ
 
 Review it in QuickBooks Online: Gear → Tools → Audit Log.
 
-| When | What to review |
-|------|----------------|
-| While the 30 business days are being added | At least weekly: deletions, voids, odd logins, changed amounts |
-| After MEDIUM or HIGH | The same day, entries on the flagged date |
-| After the profile is complete | Monthly is the minimum |
+| When | How often | What to review |
+|------|-----------|----------------|
+| While the 30 business days are being added | At least weekly | Deleted or voided transactions, unfamiliar logins or logins at odd hours, changed amounts, new vendors paid the same day |
+| After MEDIUM or HIGH | The same day | Every entry on the flagged date, starting with the categories under **Top Anomalies** |
+| After the profile is complete | At least monthly | The same items as the first row |
 
 Call your technical contact before the next evening if you see a deleted or voided transaction, a login you do not recognize, a login at an odd hour, a changed amount, or a new vendor created and paid the same day.
 

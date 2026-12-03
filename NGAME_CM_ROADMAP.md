@@ -246,7 +246,7 @@ The soak gate has passed (Step 6), so this step is open. It is five separate ite
 | (a) Notices on MEDIUM, HIGH, and FAIL | **Built, not yet used.** Email and Text switches are on the dashboard, both off. `ngame_notify.py` sends after a night is journaled. | A supervised alert test at a friendly site. The test company has no live data, so no notice has ever been sent. |
 | (b) Hardware, UPS, sleep policy | **Done.** The Geekom mini PC is the appliance. It runs on a UPS. Sleep is set to Never (Windows install guide, Step 2). | Nothing. |
 | (c) Dashboard login before the LAN is a feature | **Not done.** The dashboard listens on `0.0.0.0:5001` and has no login. The Windows guide tells the installer not to port-forward it and to use `localhost` only. | Add a login before anyone is told to open the page from another computer. |
-| (d) FRP guide rewritten from “click daily” to “respond to notices; Audit Log still in QBO” | **Not done.** `FRP_OPERATIONS_GUIDE.md` (24 Oct 2026) is a draft in the new voice. It has not been reviewed or issued. | Review it, then issue it to the FRP. |
+| (d) FRP guide rewritten from “click daily” to “respond to notices; Audit Log still in QBO” | **Done.** `FRP_OPERATIONS_GUIDE.md` is written for CM: no daily click, respond to notices, Audit Log stays in QuickBooks. Reviewed and approved 2 Dec 2026. | The installer hands it to the FRP at each site (Windows install guide, Step 32). |
 | (e) Install guide split, Classic versus Appliance | **Done for Windows.** `NGAME_CM_INSTALLATION_GUIDE_PC.md` is the only authority for a Windows install. The older `IMPLEMENTATION_GUIDE` is set aside as obsolete. | The Mac guide is out of date. A Mac install is not yet supported. |
 
 Hourly cadence is still later.
@@ -262,7 +262,7 @@ Hourly cadence is still later.
 | 4 | `ngame_scheduler.py` wrapping dual_mode | completed |
 | 5 | Dashboard last-run lamp; button → override | completed |
 | 6 | 14-day unattended soak | completed — `gate: PASSED` 2 Dec 2026 (59 of 14) |
-| 7 | Alerts, appliance hardware, LAN auth, docs split | in progress — hardware and Windows install guide done; notices built, not yet used; LAN login and FRP guide pending |
+| 7 | Alerts, appliance hardware, LAN auth, docs split | in progress — hardware, FRP guide, and Windows install guide done; notices built, not yet used; LAN login pending |
 
 ---
 

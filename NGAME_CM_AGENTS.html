@@ -25,8 +25,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <p class="print-hint"><strong>Print / PDF:</strong> File → Print → Save as PDF. Companion to the CM roadmap. The live canvas beside chat is the working view.</p>
 
 <h1>NGAME-CM — Directors and agents</h1>
-<p><strong>Companion to</strong> NGAME_CM_ROADMAP.md · 22 Sep 2026 · Same detector as Classic</p>
-<p>Roles are <strong>not</strong> greatly expanded. The picture of the books, the CPI / z / SCPI math, and the FRP write-up are the same agents. What CM added sits <strong>outside</strong> that roster: who starts the day, the lock, the written log, and the lamp.</p>
+<p><strong>Companion to</strong> NGAME_CM_ROADMAP.md · 22 Sep 2026, revised 2 Dec 2026 · Same detector as Classic</p>
+<p><strong>A word this document uses.</strong> The <strong>status panel</strong> is the part of the dashboard under <strong>NGAME Operations</strong>: four lines showing last run, last result, scheduled successes, and next scheduled. “Panel” and “lines” are two names for the same thing.</p>
+<p>Roles are <strong>not</strong> greatly expanded. The picture of the books, the CPI / z / SCPI math, and the FRP write-up are the same agents. What CM added sits <strong>outside</strong> that roster: who starts the day, the lock, the written log, the status panel, and the notices.</p>
 
 <div class="claim">
 <p>NGAME-CM is automated ongoing snapshot surveillance. It notifies the FRP of meaningfully anomalous ledger-profile events. It does not see every QuickBooks save, does not ingest Audit Log, and does not perform a formal audit.</p>
@@ -38,7 +39,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <tbody>
 <tr><td>Are there new detector agents in CM?</td><td>No.</td></tr>
 <tr><td>Did existing agents gain new fraud logic?</td><td>No. Do not retune μ/σ or the 30-day window to ship a scheduler.</td></tr>
-<tr><td>What changed?</td><td>Who starts a run (scheduler, not the FRP click), plus lock, journal, and lamp. Those are orchestration. They are not directors or agents.</td></tr>
+<tr><td>What changed?</td><td>Who starts a run (scheduler, not the FRP click), plus lock, journal, status panel, and notices. Those are orchestration. They are not directors or agents.</td></tr>
 <tr><td>Who sequences the daily agents in production?</td><td>The same two flow managers as Classic.</td></tr>
 </tbody>
 </table>
@@ -55,6 +56,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 </tbody>
 </table>
 <p>The lock refuses a second start if one picture of the books is already in progress. The journal records who started it (<code>schedule</code>, <code>dashboard</code>, or <code>cli</code>).</p>
+<p>On the Windows mini PC the scheduler starts at sign-in from the Startup folder and idles until <code>enabled</code> is true. The 14-day soak gate passed on 2 Dec 2026.</p>
 
 <h2>Directors and flow managers</h2>
 <table>
@@ -90,7 +92,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <tr><td>Anomaly Identification Agent</td><td><code>ngame_anomaly_identification_agent.py</code></td><td>Picks top ranked dimensions to escalate</td><td><strong>Same.</strong></td></tr>
 <tr><td>Account Mapping Agent</td><td><code>ngame_account_mapping_agent.py</code></td><td>Maps dimensions to accounts in <code>Today.ttl</code></td><td><strong>Same.</strong></td></tr>
 <tr><td>LLM Analysis Agent</td><td><code>ngame_llm_analysis_agent.py</code></td><td>Narrative vs asset-misappropriation taxonomy (Ollama)</td><td><strong>Same.</strong> Scheduler journals <code>ollama_unavailable</code> rather than inventing a fake check.</td></tr>
-<tr><td>Management Warning Agent</td><td><code>ngame_management_warning_agent.py</code></td><td>FRP write-up; optional email</td><td><strong>Same write-up.</strong> Lamp reads the journal; email-on-MEDIUM/HIGH/FAIL is Step 7.</td></tr>
+<tr><td>Management Warning Agent</td><td><code>ngame_management_warning_agent.py</code></td><td>FRP write-up; optional email</td><td><strong>Same write-up.</strong> The status panel reads last-run facts from the journal. Email and Text notices do not come from this agent. They come from <code>ngame_notify.py</code> (below). Leave this agent’s own <code>email_enabled</code> false.</td></tr>
 </tbody>
 </table>
 
@@ -109,10 +111,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <tr><td>CM config</td><td><code>ngame_cm_config.json</code> / <code>ngame_cm_config.py</code></td><td>On/off, timezone, run hour, weekday rule. No secrets.</td></tr>
 <tr><td>Lock</td><td><code>ngame_run_lock.py</code></td><td>One picture of the books at a time.</td></tr>
 <tr><td>Pipeline guard</td><td><code>ngame_pipeline_guard.py</code></td><td>CLI refuses if the lock is held.</td></tr>
-<tr><td>Journal / lamp numbers</td><td><code>ngame_run_journal.py</code></td><td>Written log of each attempt; four lamp fields.</td></tr>
+<tr><td>Journal / status panel numbers</td><td><code>ngame_run_journal.py</code></td><td>Written log of each attempt; the four status-panel fields.</td></tr>
 <tr><td>Scheduler</td><td><code>ngame_scheduler.py</code></td><td>Clock. May start one run at the scheduled hour. Not cron.</td></tr>
+<tr><td>Notify</td><td><code>ngame_notify.py</code></td><td>After a scheduled night is journaled, sends Email and/or Text when the FRP’s switches are on and the result is MEDIUM, HIGH, or FAIL. Switches are in <code>ngame_notify_settings.json</code>, both off by default. Mailbox and text-account secrets are in <code>ngame_notify_secrets.json</code>. A failed send does not change the journal. Built, not yet used on live data.</td></tr>
 <tr><td>Soak checker</td><td><code>ngame_soak_check.py</code></td><td>Scores the journal against the 14-day soak. Does not start a run.</td></tr>
-<tr><td>Dashboard lamp</td><td><code>ngame_ui/app-simple.py</code> + dashboard template</td><td>Status light. Consultant override still starts a flow-manager run.</td></tr>
+<tr><td>Dashboard status panel</td><td><code>ngame_ui/app-simple.py</code> + dashboard template</td><td>Status display. Consultant override still starts a flow-manager run, and is hidden in FRP mode once <code>dashboard_is_launcher</code> is false.</td></tr>
 </tbody>
 </table>
 
@@ -127,9 +130,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <tr><td>Dashboard override / training and fraud launchers</td><td>Flow managers</td><td>Full Phase I or Phase II agent tables above</td></tr>
 </tbody>
 </table>
+<p>Checked against <code>ngame_scheduler.py</code> on 2 Dec 2026: the scheduler still starts <code>ngame_dual_mode.py</code>.</p>
 <p>Until the scheduler starts the same scripts the dashboard uses, “CM uses the same agents” is true for the override path and only partly true for the clock path.</p>
 
 <h2>What to tell a customer</h2>
-<blockquote>The same specialists still take the picture of the books and score it. Continuous monitoring did not add a new fraud brain. What we added is a clock, a one-at-a-time rule, a written log, and a status light, so the FRP does not have to click every day.</blockquote>
+<blockquote>The same specialists still take the picture of the books and score it. Continuous monitoring did not add a new fraud brain. What we added is a clock, a one-at-a-time rule, a written log, a status panel, and notices, so the FRP does not have to click every day.</blockquote>
 </body>
 </html>

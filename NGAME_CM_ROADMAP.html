@@ -60,6 +60,21 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 </tbody>
 </table>
 
+<h2>What changed from Classic to CM</h2>
+<p>NGAME-CM changed everything around the detector and nothing inside it. As of 2 Dec 2026, this is what is different from Classic and what is not.</p>
+<p>A status panel, in this document, is the dashboard used as a status display, not as the start button. It is four lines under <strong>NGAME Operations</strong>: last run, last result, how many scheduled days succeeded in a row, and when the next run is due. “Panel” and “lines” are two names for the same thing, so “the four status lines” means the status panel. The FRP does not click to make the daily picture happen. Email and Text notices may also notify once the FRP turns them on; the status panel is what you see if you open the screen.</p>
+<p>The table under “What stays vs what moves,” further down, shows the same comparison side by side.</p>
+<p><strong>The detector.</strong> Nothing. The same code takes the picture of the books and scores it with CPI / z / SCPI. The roster of agents is in <code>NGAME_CM_AGENTS.md</code>. No new fraud logic was added to make the system continuous.</p>
+<p><strong>Who starts the day.</strong> In Classic the FRP clicked the green button once per business day. In CM the scheduler (<code>ngame_scheduler.py</code>) does it. It wakes about once a minute, and once the configured hour has passed (18:00 local, set in <code>ngame_cm_config.json</code>) it starts the nightly run if that day has not already finished. The button still exists as a consultant override, but it is hidden in FRP mode once <code>dashboard_is_launcher</code> is false.</p>
+<p><strong>One run at a time.</strong> Classic could double-run if the dashboard and a command line started together. CM adds a lock, a file that every starter checks first, so a second start is refused while one is in progress.</p>
+<p><strong>Record of each night.</strong> Classic left only the FRP’s memory plus the result files. CM writes a run journal (<code>logs/ngame_runs.jsonl</code>, with <code>ngame_last_run.json</code> for the latest). Each entry says who started the run (<code>schedule</code>, <code>dashboard</code>, or <code>cli</code>) and how it ended.</p>
+<p><strong>What the FRP sees.</strong> Classic required opening the dashboard and reading the result. CM turns the dashboard into the status panel, so a glance shows whether last night ran and when the next run is due.</p>
+<p><strong>How the FRP is told.</strong> Classic had no notice; the FRP had to look. CM adds Email and Text notices (<code>ngame_notify.py</code>). They are sent only after a scheduled run, and only when the result is MEDIUM, HIGH, or FAIL. Both are off by default; the FRP turns them on in the dashboard.</p>
+<p><strong>Proof it keeps running.</strong> A soak checker (<code>ngame_soak_check.py</code>) counts consecutive successful scheduled nights and reports whether the 14-night gate has passed. It passed on 2 Dec 2026 with a streak of 59 against the required 14.</p>
+<p><strong>Where it runs.</strong> Classic ran on a surveillance PC that might sleep. CM runs on a dedicated Windows mini PC (a Geekom) on a UPS. The dashboard and scheduler start at sign-in from the Windows Startup folder, in hidden windows. <code>NGAME_CM_INSTALLATION_GUIDE_PC.md</code> is the only source for installing it.</p>
+<p><strong>What did not change.</strong> The product is still scheduled snapshots, not a feed of every QuickBooks save, and not an audit. The Audit Log is still read by the FRP inside QuickBooks, not by NGAME. The sentence under “Product sentence” still holds.</p>
+<p><strong>What is not yet proven.</strong> No live data has been entered in the ledger, so no notice has ever been sent. The Phase 2 alert test at a friendly site is still open, and the dashboard has no login. Step 7 below tracks these.</p>
+
 <h2>Says vs does not say</h2>
 <h3>Claim — honest CM sentence</h3>
 <p>Automated ongoing snapshot surveillance on a dedicated host. Scheduled pulls. No daily click. Alerts when risk is MEDIUM or HIGH, and when a scheduled run fails. Weeks of logs show it ran without the FRP.</p>
@@ -74,7 +89,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <p>The checkpoint that v1 is done is that 14-day soak plus the honest product sentence — not the arrival of webhooks. Do not wait for webhooks to declare v1 complete, and do not tell a customer that webhooks are what made CM real.</p>
 
 <h2>What stays vs what moves</h2>
-<p>A status panel, in this document, is the dashboard used as a status display, not as the start button. It is four lines under <strong>NGAME Operations</strong>: last run, last result, how many scheduled days succeeded in a row, and when the next run is due. “Panel” and “lines” are two names for the same thing, so “the four status lines” means the status panel. The FRP does not click to make the daily picture happen. Email and Text notices may also notify once the FRP turns them on; the status panel is what you see if you open the screen.</p>
 <p><strong>Classic NGAME — human-triggered daily sampler</strong></p>
 <p class="flow">FRP click → QBO snapshot → CPI / z / SCPI → Result files → FRP reads screen</p>
 <p><strong>NGAME-CM v1 — unattended daily sampler (same detector)</strong></p>
@@ -86,10 +100,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <tbody>
 <tr><td>Detector</td><td>QBO full pull → TTL → CPI / z / SCPI → warnings</td><td>Unchanged. Do not retune μ/σ or day semantics to ship a scheduler.</td></tr>
 <tr><td>Who starts a run</td><td>FRP green button (<code>app-simple.py</code> subprocess)</td><td>Scheduler. Button becomes consultant override.</td></tr>
-<tr><td>Host</td><td>Surveillance PC; dashboard auto-starts at login; PC may sleep</td><td>Dedicated always-on box; sleep disabled; services at boot</td></tr>
+<tr><td>Host</td><td>Surveillance PC; dashboard auto-starts at login; PC may sleep</td><td>Dedicated always-on box; sleep disabled; services start at sign-in</td></tr>
 <tr><td>Locking</td><td>In-memory Flask (web framework written in Python) lock only — CLI + dashboard can double-run</td><td>Cross-process file lock covering UI and scheduler</td></tr>
 <tr><td>Evidence it ran</td><td>FRP memory + matrix column / fraud JSON</td><td>Append-only run journal + last-run status panel</td></tr>
-<tr><td>Notify</td><td>FRP must open the local dashboard</td><td>Dashboard as status panel, then email (SMS later) on MEDIUM/HIGH and on miss</td></tr>
+<tr><td>Notify</td><td>FRP must open the local dashboard</td><td>Dashboard as status panel, plus Email and Text notices on MEDIUM/HIGH/FAIL (built, off by default)</td></tr>
 <tr><td>Audit Log</td><td>FRP protocol in QBO UI (attribution unreliable — internal only)</td><td>Same. Not ingested.</td></tr>
 </tbody>
 </table>

@@ -1,0 +1,11 @@
+This is NGAME-CM. Do not edit NGAME-POC.
+
+Read and follow the kickoff roadmap at:
+/Users/ronturner/.cursor/projects/Users-ronturner-Developer-Projects-NGAME-POC/canvases/ngame-cm-roadmap.canvas.tsx
+
+Also read the copy at:
+/Users/ronturner/Developer/Projects/NGAME-CM/canvases/ngame-cm-roadmap.canvas.tsx
+
+Copy the canvas into this window’s live canvases folder so I can open it beside chat.
+
+Then start first steps 1–3: config, file lock, run journal.

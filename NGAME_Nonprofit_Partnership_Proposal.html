@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGAME-CM — Partnership Proposal for Non-Profit Test Sites</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #24292f;
+      background: #ffffff;
+      padding: 48px 24px 80px;
+    }
+
+    article {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2em;
+      font-weight: 700;
+      border-bottom: 1px solid #d0d7de;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+      color: #1f2328;
+    }
+    .subtitle {
+      color: #57606a;
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-size: 1.4em;
+      font-weight: 600;
+      border-bottom: 1px solid #d0d7de;
+      padding-bottom: 8px;
+      margin-top: 44px;
+      margin-bottom: 16px;
+      color: #1f2328;
+    }
+    h3 {
+      font-size: 1.05em;
+      font-weight: 600;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      color: #1f2328;
+    }
+
+    p { margin-bottom: 14px; color: #24292f; }
+    .text-sm { font-size: 14px; }
+    blockquote.claim {
+      margin: 16px 0 24px;
+      padding: 14px 18px;
+      border-left: 4px solid #0550ae;
+      background: #f6f8fa;
+      font-size: 15px;
+      color: #1f2328;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #d0d7de;
+      margin: 36px 0;
+    }
+
+    .stat-grid {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .stat-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .stat {
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 1.75em;
+      font-weight: 700;
+      color: #1f2328;
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #57606a;
+      margin-top: 6px;
+    }
+    .stat.success .stat-value { color: #1a7f37; }
+
+    .callout {
+      border-left: 4px solid #d0d7de;
+      background: #f6f8fa;
+      border-radius: 0 6px 6px 0;
+      padding: 14px 18px;
+      margin: 20px 0 24px;
+    }
+    .callout.info    { border-left-color: #0550ae; background: #ddf4ff; }
+    .callout.success { border-left-color: #1a7f37; background: #dafbe1; }
+    .callout.neutral { border-left-color: #6e7781; background: #f6f8fa; }
+    .callout.warning { border-left-color: #9a6700; background: #fff8e1; }
+    .callout-title   { font-weight: 600; margin-bottom: 6px; font-size: 15px; color: #1f2328; }
+    .callout.info    .callout-title { color: #0550ae; }
+    .callout.success .callout-title { color: #1a7f37; }
+    .callout.warning .callout-title { color: #9a6700; }
+    .callout p { margin-bottom: 0; font-size: 15px; }
+
+    .card-grid { display: grid; gap: 14px; margin: 16px 0 24px; }
+    .card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .card-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .card-header {
+      background: #f6f8fa;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      border-bottom: 1px solid #d0d7de;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-body {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #24292f;
+      line-height: 1.6;
+    }
+
+    .card.warning .card-header { background: #fff8e1; border-bottom-color: #d4a72c44; }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill.success { color: #1a7f37; background: #dafbe1; border-color: #1a7f3755; }
+    .pill.warning { color: #9a6700; background: #fff8e1; border-color: #d4a72c55; }
+
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: #f6f8fa;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid #d0d7de;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border: 1px solid #d0d7de;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f6f8fa; }
+
+    .svg-wrap { margin: 12px 0 24px; }
+
+    @media (max-width: 720px) {
+      .stat-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .stat-grid-3 { grid-template-columns: 1fr 1fr; }
+      .card-grid-3 { grid-template-columns: 1fr; }
+      .card-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .doc-footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid #d0d7de;
+      font-size: 12px;
+      color: #57606a;
+    }
+  </style>
+</head>
+<body>
+<article>
+
+  <h1>NGAME-CM — Independent Books Monitoring for Non-Profits</h1>
+  <p class="subtitle">A test-site partnership from Audithentic.ai · NGAME™ continuous monitoring · October 2026</p>
+
+  <div class="stat-grid stat-grid-4">
+    <div class="stat success">
+      <div class="stat-value">$0</div>
+      <div class="stat-label">Software license for test-site partners</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">~$500+</div>
+      <div class="stat-label">Dedicated mini PC, plus monitor, keyboard, and mouse</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">Read&#8209;only</div>
+      <div class="stat-label">QuickBooks access — cannot change your books</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">No daily click</div>
+      <div class="stat-label">The box takes the picture; the FRP responds to notices</div>
+    </div>
+  </div>
+
+  <blockquote class="claim">
+    We do not wiretap QuickBooks. We take a scheduled picture of the books, compare it to the learned profile, and notify you if that picture looks meaningfully off. We do not see every save, and we do not replace the QuickBooks Audit Log.
+  </blockquote>
+
+  <div class="callout warning">
+    <div class="callout-title">This is not the earlier “repurpose an office PC” invitation</div>
+    <p>NGAME-CM only works if a machine stays on. A laptop that goes home, sleeps, or is shut down on Friday cannot watch the books over a weekend. The organization funds a small dedicated workstation that never sleeps. Audithentic.ai still provides the software, the install, and support for test-site partners at no license fee. The hardware is the one new cash cost, and it is the reason the watch actually runs.</p>
+  </div>
+
+  <h2>Why a board would spend a few hundred dollars on a box</h2>
+  <p>Governance, risk, and compliance (GRC) is a hard sell in a mission shop. It sounds like binders, consultants, and a second full-time person. Most boards already have an annual CPA engagement and a trusted bookkeeper. Asking for “more oversight” can feel like accusing someone who has never given you a reason to doubt them.</p>
+  <p>That is the wrong frame. Occupational fraud is usually committed by long-tenured, trusted people, because those are the people nobody re-checks. The loss grows with the time the scheme runs. An annual audit looks backward at a sample. It cannot sit with the books every night, including the nights nobody is in the office.</p>
+  <p>NGAME-CM is not a GRC program, not an audit, and not a finding that you are “in compliance.” It is a small, always-on watch: a scheduled picture of the QuickBooks Online ledger, compared to what is normal for <em>your</em> organization, with a notice when that picture looks meaningfully unusual. The Financially Responsible Person (FRP) — typically the treasurer, executive director, or a board designee — is not asked to click a button every business day. After the system has learned your pattern, they look when something is off, and they still review the QuickBooks Audit Log in QuickBooks itself.</p>
+
+  <div class="card-grid card-grid-3">
+    <div class="card">
+      <div class="card-header">What $500 is, in board terms</div>
+      <div class="card-body">A used-car repair. One catered board dinner. Far less than a single month of a mid-size disbursement scheme, and far less than hiring even a part-time internal auditor. You are buying a machine that does not go home and does not forget.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">What you are not buying</div>
+      <div class="card-body">A certified audit. A wiretap of every QuickBooks save. A replacement for the Audit Log. A cloud service that uploads your ledger. A daily chore for the treasurer. Software that writes to QuickBooks.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">What “monitoring” means here</div>
+      <div class="card-body">Notify the FRP of meaningfully anomalous events in the ledger profile. That is all NGAME-CM claims. The FRP decides whether the anomaly is a legitimate change, something to watch, or something to escalate. The board keeps every governance decision.</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>The workstation you will host</h2>
+  <p class="text-sm">NGAME-CM runs on <strong>one dedicated Windows mini PC</strong> at your site — not on the bookkeeper’s computer, and not on the FRP’s personal laptop. Audithentic.ai installs and configures it. The FRP uses a browser bookmark on that machine when they want to see the lamp (last run, last result, days in a row, next scheduled time). After a proving period, they may also turn on email or text for MEDIUM/HIGH warnings or a failed night. Quiet nights send nothing.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>What to budget</th>
+          <th>Why it is required</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Windows mini PC</td>
+          <td>About <strong>$500</strong> class (16 GB RAM, disk for a local language model)</td>
+          <td>Must stay on 24/7. Sleep, travel, and “I’ll run it on my laptop” are how overnight and weekend activity used to go unseen.</td>
+        </tr>
+        <tr>
+          <td>Dedicated monitor, keyboard, and mouse</td>
+          <td>A basic office set that <strong>stays with this PC</strong></td>
+          <td>The FRP (and the installer) must be able to stand at this box. Do not share the treasurer’s home keyboard or borrow a screen from the front desk.</td>
+        </tr>
+        <tr>
+          <td>Power and network</td>
+          <td>Wall power, preferably a small UPS ($50–$150); wired Ethernet if you have it</td>
+          <td>A power blink kills the open watch. Internet is required for QuickBooks Online. Electricity is on the order of tens of dollars a year, not a generator study.</td>
+        </tr>
+        <tr>
+          <td>Software (test-site partners)</td>
+          <td><strong>$0 license</strong> for the duration of the test engagement</td>
+          <td>Audithentic.ai provides NGAME-CM, installation, and technical support. Preferential terms if a commercial product is later offered to participants.</td>
+        </tr>
+        <tr>
+          <td>Bookkeeper / staff PCs</td>
+          <td>Nothing installed</td>
+          <td>How they use QuickBooks does not change. They need not be told the watch exists unless you choose to tell them.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout neutral">
+    <div class="callout-title">Disk and RAM in plain terms</div>
+    <p>The NGAME-CM software uses about 1 GB of disk. A local AI component (Ollama) adds roughly 2–5 GB and runs only on this mini PC — your financial data is not sent to a cloud language model. Daily snapshot files stay small, typically under 50 MB. This is a compact office computer, not a server room.</p>
+  </div>
+
+  <hr>
+
+  <h2>Why this conversation belongs in the board packet</h2>
+  <div class="callout info">
+    <div class="callout-title">Directors already owe a duty to protect assets. A watch that actually runs is one practical way to show you took that duty seriously.</div>
+    <p>Non-profits trust their financial staff — and that trust is usually deserved. The fraud literature is still blunt: schemes last longer, and cost more, where oversight is thin, duties are concentrated in one person, and the only independent look is last year’s audit. Most organizations your size cannot staff a continuous internal audit function. NGAME-CM was built for that gap: independent observation that does not require a new hire, does not interrupt program staff, and does not wait for the treasurer to remember a daily ritual.</p>
+  </div>
+  <p>If the books are clean, you gain something boards rarely have: a documented period of independent monitoring, not a feeling. If something unusual appears, you learn it from a notice to the FRP — not from a donor, a bank, or next year’s auditor. Either outcome is governance. Neither outcome is an accusation on day one.</p>
+
+  <hr>
+
+  <h2>The landscape: why non-profits are exposed</h2>
+  <p>Mission-driven organizations are structurally easier to steal from than they like to admit — not because people are worse, but because the controls are thinner:</p>
+
+  <div class="card-grid card-grid-3">
+    <div class="card">
+      <div class="card-header">Trust-first culture</div>
+      <div class="card-body">Goodwill is a strength in programs and a weakness in money. Questioning a long-serving bookkeeper can feel like a breach of community. So it often does not happen until a loss is already large.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Thin oversight capacity</div>
+      <div class="card-body">No internal auditor. No fraud officer. No budget for a monitoring staff. The annual CPA engagement is a sample of the past. It is not a nightly watch.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">One person, many keys</div>
+      <div class="card-body">A single bookkeeper or controller often records, pays, and reconciles. Without separation of duties, there is no internal check. NGAME-CM is the outside observer that compensates for that structure — it does not replace your bookkeeper.</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Risk factor</th>
+          <th>Why it matters</th>
+          <th>How NGAME-CM helps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Long-tenure bookkeepers</td>
+          <td>Trust accumulates; informal shortcuts stop being questioned</td>
+          <td>The statistical baseline is objective. It cannot be charmed, tired, or loyal.</td>
+        </tr>
+        <tr>
+          <td>Annual audit as the only independent look</td>
+          <td>A scheme that runs 12–24 months can do six-figure damage before anyone samples it</td>
+          <td>After training, a scheduled picture is taken every calendar day, including weekends. An unusual population shift is visible on the next snapshot — not “every save,” and not next year’s fieldwork.</td>
+        </tr>
+        <tr>
+          <td>Small transaction volumes</td>
+          <td>Odd records hide more easily when there is little traffic to compare them against</td>
+          <td>NGAME-CM watches population-level change across transaction types, not only large-dollar outliers.</td>
+        </tr>
+        <tr>
+          <td>Board packs are curated</td>
+          <td>Directors see reports, not the underlying churn of vendors, bills, and payments</td>
+          <td>The FRP has an independent lamp on the dedicated box, outside the normal reporting chain.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <h2>What NGAME-CM does — in plain English</h2>
+  <p>NGAME™ is a companion application, not a QuickBooks add-in. NGAME-CM is the always-on form of that companion. It runs on the dedicated mini PC and connects to QuickBooks Online through Intuit’s official, <strong>read-only</strong> authorization. At a scheduled hour it downloads a picture of activity across the transaction categories NGAME already knows — vendors, bills, payments, payroll, bank activity, and more — and asks how stable each record population was compared with your own learned profile.</p>
+  <p>For about 30 business days (Phase I), the clock builds that profile. Saturday and Sunday do not add a training column. No fraud-style grades are issued while the system is still learning. The FRP still reviews the QuickBooks Audit Log on the schedule in the operations guide (in QuickBooks Online, not inside NGAME).</p>
+  <p>From day 31 onward (Phase II), the same clock takes an anomaly picture every calendar day, weekends included. When a category behaves far from your baseline — a burst of new vendors, a wave of disappeared invoices, payments to accounts that just appeared — the dashboard lamp shows overall risk and plain-language warnings. A local language model on the mini PC helps put statistics into readable English. No financial data is sent to a cloud AI service for that step.</p>
+  <p>The bookkeeper’s work is unchanged. Nothing is installed on their PC. NGAME-CM does not write to QuickBooks.</p>
+
+  <div class="callout neutral">
+    <div class="callout-title">NGAME-CM reports anomalies. It does not make accusations, and it does not perform an audit.</div>
+    <p>A statistical anomaly in vendors could be a legitimate onboarding push, a data cleanup, or a problem. NGAME-CM cannot tell those apart. The FRP looks at the records, applies judgment, and decides whether to wait, watch, or escalate. The product is an early-warning instrument. The FRP is the decision-maker. The board remains the governing body.</p>
+  </div>
+
+  <hr>
+
+  <h2>What your organization receives</h2>
+
+  <div class="card-grid card-grid-2">
+    <div class="card">
+      <div class="card-header">Unattended snapshot monitoring <span class="pill success">Included</span></div>
+      <div class="card-body">A scheduled picture of the books on a machine that stays on. No daily green-button ritual. After training, weekends are included — which is the point of paying for hardware that does not go home.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Professionally run install <span class="pill success">Included</span></div>
+      <div class="card-body">Audithentic.ai installs NGAME-CM, completes QuickBooks authorization, sets the never-sleep policy, and leaves the clock running. Your organization hosts the box and names the FRP. The FRP is not asked to use Terminal or PowerShell.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Single-day and multi-day signals <span class="pill success">Included</span></div>
+      <div class="card-body">Beyond one unusual night, NGAME’s multi-day pattern alert is built for slow, careful change that looks innocent day by day. Credit Card Watch runs with the fraud-period picture.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">FRP-controlled reporting <span class="pill success">Included</span></div>
+      <div class="card-body">Results live on the dedicated PC. The FRP controls what is said to the board. A designated contact can be named for MEDIUM and HIGH warnings. NGAME-CM does not email your staff, your auditor, or anyone you have not chosen.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Research partnership <span class="pill success">Included</span></div>
+      <div class="card-body">Test-site partners help validate a monitoring method at the intersection of accounting and computer science. Participation is meant to improve a tool for organizations that will never staff an internal audit shop.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Written close-out <span class="pill success">Included</span></div>
+      <div class="card-body">At the end of the agreed period, Audithentic.ai provides a written summary of observations and the statistical health profile of the QuickBooks data — a record the FRP can share with the board if the board wants it.</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>What we ask of your organization</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>What we need</th>
+          <th>Details</th>
+          <th>Effort / cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A dedicated always-on workstation</td>
+          <td>Windows mini PC (~$500 class), plus a monitor, keyboard, and mouse that stay with that PC. Place it where it can remain powered and on the network. A small UPS is strongly recommended.</td>
+          <td>One-time hardware purchase (organization or a designated donor). Not optional for NGAME-CM.</td>
+        </tr>
+        <tr>
+          <td>Read-only QuickBooks Online access</td>
+          <td>OAuth through Intuit’s official channel. You authorize; NGAME-CM receives a read-only token. You can revoke it in QuickBooks settings at any time.</td>
+          <td>One-time, on the order of 10 minutes during install</td>
+        </tr>
+        <tr>
+          <td>A named Financially Responsible Person</td>
+          <td>A person authorized to act for the board on financial oversight. They do not install software. They do not click daily. They review the lamp (and optional notices) and still use the QuickBooks Audit Log in QuickBooks.</td>
+          <td>Quiet nights: minutes, if they look at all. MEDIUM/HIGH: time to inspect records. Weekly Audit Log review as in the operations guide.</td>
+        </tr>
+        <tr>
+          <td>A 30-business-day learning period</td>
+          <td>The clock builds the baseline. The bookkeeper works normally. No anomaly grades during this build. The FRP’s Audit Log habit still matters.</td>
+          <td>No daily click. The box must stay on.</td>
+        </tr>
+        <tr>
+          <td>Discretion during the test</td>
+          <td>We ask that the engagement not be advertised to the bookkeeper or finance staff unless the board chooses otherwise. Need-to-know is a fraud-monitoring norm, not a slight.</td>
+          <td>Judgment, not a legal gag</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <h2>Legal and privacy protections</h2>
+  <p>These are the questions counsel and a careful treasurer will ask before anyone connects QuickBooks to another application.</p>
+
+  <div class="card-grid card-grid-2">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div>
+        <h3>What the API access means legally</h3>
+        <p class="text-sm">QuickBooks Online uses OAuth 2.0 — the same family of authorization used by banking and payroll apps. The token granted to NGAME-CM is scoped to read operations. Intuit’s API rejects create, change, and delete with a read-only token. That is a platform constraint, not only a promise from us.</p>
+        <p class="text-sm">Your QuickBooks settings list connected apps and their permissions. You can revoke NGAME-CM without calling us. Revocation takes effect immediately.</p>
+      </div>
+      <div>
+        <h3>What data leaves your premises</h3>
+        <p class="text-sm">NGAME-CM processes the download on the dedicated mini PC. Those files are not uploaded to an Audithentic.ai cloud, and they are not sent to a cloud language model for the warning text. The FRP views results on that PC.</p>
+        <p class="text-sm">The research exception is an independent mirror: Ron Turner may connect with the same read-only token and run the same analysis on his own machine. No ledger files are copied between the two installations.</p>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div>
+        <h3>Personnel privacy</h3>
+        <p class="text-sm">NGAME-CM analyzes transaction-type populations — how many records of each type exist and how stable that population is. It does not harvest Social Security numbers or salaries as a personnel file. Where payroll records are a transaction type, they are counted as a population unless the FRP drills into QuickBooks itself.</p>
+      </div>
+      <div>
+        <h3>Confidentiality of findings</h3>
+        <p class="text-sm">Anomaly output and engagement notes are between Audithentic.ai and the FRP. If a picture looks serious, whether to involve counsel, an auditor, or anyone else is entirely your organization’s decision.</p>
+      </div>
+      <div>
+        <h3>Not an employment or audit engagement</h3>
+        <p class="text-sm">This is a research partnership, not a commercial audit. Audithentic.ai is not your employee, contractor-auditor, or fiduciary agent. We do not provide legal, accounting, or investigative services. A written Memorandum of Understanding (MOU) will say so before the token is issued.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Concern</th><th>Answer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Can NGAME-CM change our QuickBooks records?</td>
+          <td>No. Read-only OAuth is enforced by Intuit. Write operations are rejected.</td>
+        </tr>
+        <tr>
+          <td>Does our ledger leave our control?</td>
+          <td>Processing is local on the dedicated PC. The developer’s optional mirror is a second local copy with the same token — not a cloud database of your books.</td>
+        </tr>
+        <tr>
+          <td>Can we stop at any time?</td>
+          <td>Yes. Revoke the QuickBooks connection. No notice is required, though a conversation is appreciated.</td>
+        </tr>
+        <tr>
+          <td>What happens to files at the end?</td>
+          <td>Audithentic.ai deletes local copies of your ontology files on the developer installation. The mini PC and its files remain yours.</td>
+        </tr>
+        <tr>
+          <td>Who is liable if a legitimate change is flagged?</td>
+          <td>NGAME-CM flags statistical anomalies, not fraud. The FRP interprets. The MOU will state that Audithentic.ai is not liable for actions your organization takes in response.</td>
+        </tr>
+        <tr>
+          <td>Does this satisfy grant, insurance, or GRC checklists?</td>
+          <td>No. It is not a certified audit, GAGAS examination, or internal-control attestation. Some donors and insurers look favorably on documented monitoring. Do not list NGAME-CM as proof that you “passed GRC.”</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <h2>What gets watched — in non-profit terms</h2>
+  <p>NGAME-CM watches the record population of each QuickBooks transaction category at once. For a typical non-profit, the categories that tend to matter operationally include:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>What NGAME-CM is sensitive to</th>
+          <th>Fraud pattern it can surface</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vendors</td>
+          <td>Sudden batches of new vendors; add-and-delete in the same week</td>
+          <td>Shell vendors created to support false disbursements</td>
+        </tr>
+        <tr>
+          <td>Bills</td>
+          <td>Spikes in new bills; bills from vendors that just appeared</td>
+          <td>Bills for goods or services that were never provided</td>
+        </tr>
+        <tr>
+          <td>Bill payments</td>
+          <td>Payment runs to recently added vendors; payments out of line with the bill population</td>
+          <td>Money leaving without a legitimate underlying obligation</td>
+        </tr>
+        <tr>
+          <td>Expenses</td>
+          <td>Unusual mix of charges; personal-looking payee names at a high add rate</td>
+          <td>Personal spending parked in program or office categories</td>
+        </tr>
+        <tr>
+          <td>Employee payroll</td>
+          <td>New employee records off-cycle; pay-rate churn</td>
+          <td>Ghost employees</td>
+        </tr>
+        <tr>
+          <td>Chart of Accounts</td>
+          <td>New accounts without an operational story; reclassifications</td>
+          <td>Hiding disbursements off the usual review path</td>
+        </tr>
+        <tr>
+          <td>Recurring transactions</td>
+          <td>New auto-pays; amounts changed on existing schedules</td>
+          <td>Quiet scheduled payments to an account the fraudster controls</td>
+        </tr>
+        <tr>
+          <td>Bank transactions</td>
+          <td>Unusual deletion or alteration; transfer spikes</td>
+          <td>Concealment after an unauthorized movement of funds</td>
+        </tr>
+        <tr>
+          <td>Contractors</td>
+          <td>New contractor records lining up with payment runs</td>
+          <td>Ghost contractors on the 1099 path</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">A picture can miss a post-and-erase that happens entirely between two scheduled snapshots. That is a limit of snapshot monitoring, not a footnote we hide. The QuickBooks Audit Log remains the FRP’s place to inspect event history in the QuickBooks interface.</p>
+
+  <hr>
+
+  <h2>When a warning appears</h2>
+  <p>After a Phase II picture, the lamp shows overall risk, management warnings, and the elevated categories. Three levels:</p>
+
+  <div class="card-grid card-grid-3">
+    <div class="card warning">
+      <div class="card-header">Statistically extreme <span class="pill warning">HIGH</span></div>
+      <div class="card-body">More than 3 standard deviations from the trained baseline for that category. Under ordinary variation, a random day this unusual is rare (on the order of once in hundreds of days). The FRP should look at the underlying QuickBooks records promptly.</div>
+    </div>
+    <div class="card warning">
+      <div class="card-header">Noteworthy <span class="pill warning">MEDIUM</span></div>
+      <div class="card-body">More than 2 standard deviations from baseline. Unusual, not extreme. Roughly 1 in 20 ordinary days can land here. Review the category; escalate only if the records do not make sense.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">Within range</div>
+      <div class="card-body">Inside the organization’s learned day-to-day variation. The lamp confirms the picture ran. No action required unless you are doing a scheduled Audit Log review.</div>
+    </div>
+  </div>
+
+  <h3>The FRP’s three choices</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>FRP decision</th>
+          <th>When it fits</th>
+          <th>NGAME-CM’s role after that</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>No action — known business reason</td>
+          <td>A vendor batch, a migration, or another event the FRP already authorized</td>
+          <td>The event is logged; monitoring continues</td>
+        </tr>
+        <tr>
+          <td>Watch — look again tomorrow</td>
+          <td>Notable, not explained, not yet alarming</td>
+          <td>Later pictures and the multi-day signal show whether the shift persists</td>
+        </tr>
+        <tr>
+          <td>Escalate to leadership or counsel</td>
+          <td>The records in QuickBooks cannot be explained by normal operations</td>
+          <td>NGAME-CM’s job ends. Response is yours — counsel, external review, or law enforcement as you decide</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout neutral">
+    <div class="callout-title">NGAME-CM never contacts your staff, your auditors, or law enforcement.</div>
+    <p>Information flows from QuickBooks to NGAME-CM to the FRP (and, if you enable it after the proving period, to the FRP’s chosen mail or text). Nothing is auto-sent to anyone else. Everything after a warning is your decision.</p>
+  </div>
+
+  <hr>
+
+  <h2>Engagement timeline</h2>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 540 150" style="display:block;width:100%;height:auto;max-height:170px;">
+      <defs>
+        <marker id="tl-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L0,7 L7,3.5 z" fill="#8b949e"/>
+        </marker>
+      </defs>
+      <rect x="0" y="24" width="148" height="38" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" rx="4"/>
+      <text x="74" y="39" text-anchor="middle" dominant-baseline="middle" font-size="9.5" fill="#1f2328" font-family="system-ui,sans-serif" font-weight="600">Onboarding</text>
+      <text x="74" y="52" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#57606a" font-family="system-ui,sans-serif">Week 1</text>
+      <rect x="178" y="24" width="148" height="38" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" rx="4"/>
+      <text x="252" y="39" text-anchor="middle" dominant-baseline="middle" font-size="9.5" fill="#1f2328" font-family="system-ui,sans-serif" font-weight="600">Learning period</text>
+      <text x="252" y="52" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#57606a" font-family="system-ui,sans-serif">Business days 1–30</text>
+      <rect x="356" y="24" width="175" height="38" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5" rx="4"/>
+      <text x="443.5" y="39" text-anchor="middle" dominant-baseline="middle" font-size="9.5" fill="#0969da" font-family="system-ui,sans-serif" font-weight="600">Active monitoring</text>
+      <text x="443.5" y="52" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#57606a" font-family="system-ui,sans-serif">Day 31 onward</text>
+      <line x1="148" y1="43" x2="177" y2="43" stroke="#8b949e" stroke-width="1.5" marker-end="url(#tl-arr)"/>
+      <line x1="326" y1="43" x2="355" y2="43" stroke="#8b949e" stroke-width="1.5" marker-end="url(#tl-arr)"/>
+      <text x="74" y="76" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">MOU signed</text>
+      <text x="74" y="87" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">mini PC in place, always on</text>
+      <text x="74" y="98" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">read-only QuickBooks access</text>
+      <text x="74" y="109" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">FRP named; lamp bookmark</text>
+      <text x="252" y="76" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">Clock builds the baseline</text>
+      <text x="252" y="87" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">No daily FRP click</text>
+      <text x="252" y="98" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">Audit Log still in QBO</text>
+      <text x="443.5" y="76" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">Nightly picture, weekends too</text>
+      <text x="443.5" y="87" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">FRP responds to the lamp / notices</text>
+      <text x="443.5" y="98" text-anchor="middle" font-size="7.5" fill="#57606a" font-family="system-ui,sans-serif">Board summary on your schedule</text>
+    </svg>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Duration</th>
+          <th>What happens</th>
+          <th>Who is active</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Onboarding</td>
+          <td>Week 1</td>
+          <td>MOU signed; mini PC, monitor, keyboard, and mouse in place and set never to sleep; read-only QuickBooks authorization; FRP briefed; NGAME-CM installed; lamp bookmark created</td>
+          <td>Audithentic.ai + FRP + board signatory</td>
+        </tr>
+        <tr>
+          <td>Learning (Phase I)</td>
+          <td>Business days 1–30</td>
+          <td>The clock adds one training column each business day; bookkeeper works normally; no anomaly grades; FRP reviews QuickBooks Audit Log on the agreed cadence</td>
+          <td>The box + FRP (oversight, not a daily click)</td>
+        </tr>
+        <tr>
+          <td>Active monitoring (Phase II)</td>
+          <td>Day 31 through the agreed end date</td>
+          <td>Scheduled picture every calendar day; FRP uses the lamp and, after the proving period, may enable mail or text for MEDIUM, HIGH, or a failed night; board hears from the FRP on whatever schedule the board wants</td>
+          <td>The box + FRP (exception response) + board (periodic)</td>
+        </tr>
+        <tr>
+          <td>Close</td>
+          <td>Agreed end date</td>
+          <td>Written summary; developer copies of your files deleted; debrief; optional conversation about later research publication (no identifying data without consent)</td>
+          <td>Audithentic.ai + FRP + board</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <h2>Roles</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Party</th>
+          <th>Responsibilities</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Financially Responsible Person</td>
+          <td>Named by your organization</td>
+          <td>Owns the watch from the board’s side; reads the lamp; acts on MEDIUM/HIGH; keeps the Audit Log habit in QuickBooks; maintains confidentiality; reports to the board on the agreed schedule. Does not click to take the nightly picture.</td>
+        </tr>
+        <tr>
+          <td>Board signatory</td>
+          <td>Chair, treasurer, or executive director</td>
+          <td>Signs the MOU; funds or authorizes the workstation; receives FRP summaries; decides if a warning becomes a governance matter</td>
+        </tr>
+        <tr>
+          <td>NGAME technical contact</td>
+          <td>Ron Turner / Audithentic.ai (or a designated consultant)</td>
+          <td>Installs the box, OAuth, scheduler, and never-sleep policy; optional independent mirror; confidentiality; close-out summary</td>
+        </tr>
+        <tr>
+          <td>Designated contact</td>
+          <td>Named by your organization</td>
+          <td>Available when the FRP wants a second set of eyes on a MEDIUM or HIGH warning</td>
+        </tr>
+        <tr>
+          <td>Bookkeeper / finance staff</td>
+          <td>Your organization</td>
+          <td>No NGAME role. Their ordinary QuickBooks work is what the pictures describe.</td>
+        </tr>
+        <tr>
+          <td>Counsel</td>
+          <td>Yours (optional at start)</td>
+          <td>May review the MOU; becomes central only if the FRP escalates a serious unexplained anomaly</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <h2>Questions boards actually ask</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Question</th><th>Answer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Why isn’t this free like the earlier test-site page?</td>
+          <td>The software still is, for partners in this program. Continuous monitoring is not free of physics. A computer that sleeps cannot take the 2 a.m. or Sunday picture. The mini PC, monitor, keyboard, and mouse are the honest cost of a watch that stays on duty.</td>
+        </tr>
+        <tr>
+          <td>Can we use a spare laptop we already own?</td>
+          <td>Only if it can live at the site, stay powered, never sleep, and not be someone’s travel machine. In practice, a cheap dedicated mini PC fails less often than a “spare” that still has another job. If a true spare can meet the always-on rule, talk with us before you buy.</td>
+        </tr>
+        <tr>
+          <td>Will the bookkeeper know?</td>
+          <td>Not unless you tell them. Nothing is installed on their PC. Many monitoring programs stay need-to-know because publicity changes behavior — including the behavior you are trying to observe.</td>
+        </tr>
+        <tr>
+          <td>What if our bookkeeper is completely trustworthy?</td>
+          <td>Then NGAME-CM should spend the engagement confirming a quiet profile. A clean period is evidence, not an insult. The board gets a file. The bookkeeper, if you later choose to say so, gets implicit validation.</td>
+        </tr>
+        <tr>
+          <td>What if something looks serious?</td>
+          <td>You get an anomaly report, not a fraud verdict. The FRP reads the QuickBooks records, calls counsel if needed, and the board decides. Audithentic.ai has no duty to phone a regulator or the police.</td>
+        </tr>
+        <tr>
+          <td>What qualifies someone to be FRP?</td>
+          <td>Board trust and authority over financial oversight. Not a CPA, not a programmer, not a fraud examiner. Judgment, discretion, and access to the dedicated PC.</td>
+        </tr>
+        <tr>
+          <td>How much FRP time, really?</td>
+          <td>Not a daily click. Quiet periods can be a glance at the lamp when they are on site, plus the Audit Log cadence in the operations guide. A MEDIUM or HIGH warning takes as long as it takes to understand the records — that is the job, and it should be rare if the books are ordinary.</td>
+        </tr>
+        <tr>
+          <td>Is this “GRC”?</td>
+          <td>It is a monitoring appliance that supports governance. It is not a GRC platform, a policy binder, or a certification. If a grant form asks whether you have continuous auditing, the honest answer is still no. If it asks whether the board has an independent, scheduled look at ledger-profile change, this is that look.</td>
+        </tr>
+        <tr>
+          <td>Can we pause or stop?</td>
+          <td>Yes. Revoke QuickBooks access. Unplug the box if you must (the watch then stops — which is why we ask you not to, until you mean to end the engagement).</td>
+        </tr>
+        <tr>
+          <td>Is this the commercial product?</td>
+          <td>No. This is a research deployment to validate the method on live books. No license fee for test-site partners. No obligation beyond the MOU. Participants will be offered preferential terms if a commercial offering follows.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr>
+
+  <h2>Starting the conversation</h2>
+  <p>The next step is not a purchase order for software. It is a board-level decision to host a small always-on workstation and to name an FRP. Hardware can be bought after that conversation, with Audithentic.ai’s spec in hand so you do not over-buy.</p>
+
+  <div class="card-grid card-grid-2">
+    <div>
+      <h3>To begin</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Who</th></tr></thead>
+          <tbody>
+            <tr><td>Board approval and MOU signature</td><td>Chair, treasurer, or executive director</td></tr>
+            <tr><td>Authority to purchase (or accept donation of) the mini PC kit</td><td>Board or a named donor</td></tr>
+            <tr><td>FRP named</td><td>Board</td></tr>
+            <tr><td>QuickBooks Online read-only authorization</td><td>FRP or QBO administrator, at install</td></tr>
+            <tr><td>On-site (or hybrid) install visit</td><td>FRP + Audithentic.ai technical contact</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>What Audithentic.ai provides</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Who</th></tr></thead>
+          <tbody>
+            <tr><td>Draft Memorandum of Understanding</td><td>Audithentic.ai</td></tr>
+            <tr><td>Hardware spec (mini PC class, RAM, disk, peripherals)</td><td>Technical contact</td></tr>
+            <tr><td>NGAME-CM installation, OAuth, scheduler, never-sleep setup</td><td>Technical contact</td></tr>
+            <tr><td>FRP operations guide and lamp bookmark</td><td>Technical contact</td></tr>
+            <tr><td>Support for the test period</td><td>Technical contact</td></tr>
+            <tr><td>Written close-out summary</td><td>Audithentic.ai</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-title">A briefing is not a commitment</div>
+    <p>We invite the board chair, treasurer, executive director, and/or counsel to a 60-minute briefing. We will walk through what the box does and does not do, put the hardware cost on the table without apology, and leave a draft MOU. There is no fee to listen, and no pressure to host a machine you do not want. We would rather a board decline with clear eyes than approve a “free tool” that cannot watch the books on Sunday.</p>
+  </div>
+
+  <div class="doc-footer">
+    NGAME-CM Non-Profit Test-Site Partnership Proposal · First draft · October 2026 · Audithentic.ai ·
+    Prepared by Ron Turner · Confidential — intended for the organization to which it is addressed ·
+    Product: NGAME™ (NGAME-CM). Company / trade name: Audithentic.ai. Mark: Audithentic™.
+  </div>
+
+</article>
+</body>
+</html>

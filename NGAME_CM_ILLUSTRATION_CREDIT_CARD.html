@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGAME — illustration, credit-card watch</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --primary-color: #2CA01C; }
+        body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(135deg, #2CA01C 0%, #0f6f14 100%); min-height: 100vh; }
+        .navbar { background: rgba(255,255,255,.95); }
+        .navbar-brand { font-weight: 700; font-size: 1.5rem; color: var(--primary-color) !important; }
+        .main-container { padding: 2rem 0; }
+        .card { background: rgba(255,255,255,.95); border: none; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,.1); }
+        .activity-item { padding: .75rem 0; border-bottom: 1px solid #e5e7eb; }
+        .banner { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; border-radius: 12px; padding: .75rem 1rem; }
+    </style>
+</head>
+<body>
+<nav class="navbar"><div class="container"><span class="navbar-brand"><i class="fas fa-brain me-2"></i>NGAME</span><span class="ms-auto">Dashboard</span></div></nav>
+<div class="main-container"><div class="container">
+    <div class="banner mb-4"><strong>Controlled illustration.</strong> Not the live company file, and not the mini’s 6:00 PM picture. Invented card charges. The vendor name is treated as the fact that is hard to rewrite; the ledger account is what the bookkeeper coded.</div>
+    <h1 class="text-white mb-2">NGAME Daily Monitoring</h1>
+    <p class="text-white-50">The scheduler takes the daily picture. No click.</p>
+    <div class="card mb-4" style="border-left:4px solid #2CA01C;"><div class="card-body">
+        <h5 class="card-title"><i class="fas fa-play-circle me-2 text-success"></i>NGAME Operations</h5>
+        <div class="row g-2">
+            <div class="col-md-3"><div class="p-2 rounded-3" style="background:#f8fafc;border:1px solid #e2e8f0;"><div class="text-muted small">Last run</div><div class="fw-semibold">10/21/2026, 6:00:00 PM</div></div></div>
+            <div class="col-md-3"><div class="p-2 rounded-3" style="background:#f8fafc;border:1px solid #e2e8f0;"><div class="text-muted small">Last result</div><div class="fw-semibold" style="color:#b91c1c;">HIGH</div></div></div>
+            <div class="col-md-3"><div class="p-2 rounded-3" style="background:#f8fafc;border:1px solid #e2e8f0;"><div class="text-muted small">Scheduled successes</div><div class="fw-semibold">16 days</div></div></div>
+            <div class="col-md-3"><div class="p-2 rounded-3" style="background:#f8fafc;border:1px solid #e2e8f0;"><div class="text-muted small">Next scheduled</div><div class="fw-semibold">10/22/2026, 6:00:00 PM</div></div></div>
+        </div>
+    </div></div>
+    <div class="card mb-4" style="border-left:4px solid #ef4444;"><div class="card-body">
+        <h5 class="card-title"><i class="fas fa-credit-card me-2 text-danger"></i>Credit Card Watch <span class="badge bg-danger">HIGH</span></h5>
+        <p class="text-muted small">Latest run scanned 14 credit card transactions; 4 flagged.</p>
+        <div class="activity-item"><span class="badge bg-danger me-2">HIGH</span>Sample Harbor Cruises — Travel — $4,280.00: vendor name is a cruise line, coded to Travel</div>
+        <div class="activity-item"><span class="badge bg-warning text-dark me-2">MEDIUM</span>Sample Gift Shop — Meals — $490.00: one of three charges just under a $500 approval line</div>
+        <div class="activity-item"><span class="badge bg-warning text-dark me-2">MEDIUM</span>Sample Gift Shop — Meals — $485.00: same payee, same evening</div>
+        <div class="activity-item"><span class="badge bg-warning text-dark me-2">MEDIUM</span>Sample Gift Shop — Meals — $470.00: same payee, same evening</div>
+    </div></div>
+</div></div>
+</body>
+</html>

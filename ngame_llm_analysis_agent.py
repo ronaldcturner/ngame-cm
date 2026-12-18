@@ -284,6 +284,8 @@ Provide your analysis in the following JSON format:
 }}
 
 Focus on identifying specific misappropriation types from the taxonomy that could apply to this account.
+
+Return only the JSON object. Do not wrap it in markdown fences and do not add prose before or after it.
 """
         return prompt
     
@@ -358,22 +360,144 @@ Focus on identifying specific misappropriation types from the taxonomy that coul
         lookup = {name.lower(): name for name in types}
         return lookup.get(folded.lower())
 
+    def _coerce_confidence(self, raw: Any, default: float = 0.5) -> float:
+        try:
+            value = float(raw)
+            if value > 1.0 and value <= 100.0:
+                value = value / 100.0
+            return max(0.0, min(1.0, value))
+        except (TypeError, ValueError):
+            return default
+
+    def _coerce_str_list(self, raw: Any) -> List[str]:
+        if raw is None:
+            return []
+        if isinstance(raw, str):
+            raw = raw.strip()
+            if not raw:
+                return []
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, list):
+                    return [str(x).strip() for x in parsed if str(x).strip()]
+            except json.JSONDecodeError:
+                pass
+            return [part.strip() for part in re.split(r"[,;]", raw) if part.strip()]
+        if isinstance(raw, list):
+            return [str(x).strip() for x in raw if str(x).strip()]
+        return []
+
+    def _normalize_risk_level(self, raw: Any, default: str = "LOW") -> str:
+        if raw is None:
+            return default
+        text = str(raw).strip().upper()
+        for level in ("HIGH", "MEDIUM", "LOW"):
+            if text == level or text.startswith(level):
+                return level
+        labeled = re.search(
+            r"(?:risk[_\s-]*level|overall[_\s-]*risk)\s*[:=\-]\s*[\"']?(HIGH|MEDIUM|LOW)",
+            str(raw),
+            re.IGNORECASE,
+        )
+        if labeled:
+            return labeled.group(1).upper()
+        return default
+
+    def _strip_json_code_fences(self, text: str) -> str:
+        fenced = re.search(r"```(?:json)?\s*([\s\S]*?)```", text, re.IGNORECASE)
+        return fenced.group(1).strip() if fenced else text
+
+    def _iter_balanced_json_objects(self, text: str) -> List[str]:
+        """Find {...} substrings with string-aware brace matching (prefer later blocks)."""
+        candidates: List[str] = []
+        i = 0
+        while i < len(text):
+            if text[i] != "{":
+                i += 1
+                continue
+            depth = 0
+            in_string = False
+            escape = False
+            start = i
+            for j in range(i, len(text)):
+                ch = text[j]
+                if in_string:
+                    if escape:
+                        escape = False
+                    elif ch == "\\":
+                        escape = True
+                    elif ch == '"':
+                        in_string = False
+                    continue
+                if ch == '"':
+                    in_string = True
+                elif ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        candidates.append(text[start : j + 1])
+                        i = j + 1
+                        break
+            else:
+                i += 1
+        return candidates
+
+    def _normalize_analysis_dict(self, data: Dict[str, Any]) -> Dict[str, Any]:
+        lower = {str(k).lower(): v for k, v in data.items()}
+        explanation = lower.get("explanation")
+        if explanation is None:
+            explanation = ""
+        return {
+            "risk_level": self._normalize_risk_level(lower.get("risk_level")),
+            "confidence": self._coerce_confidence(lower.get("confidence")),
+            "misappropriation_types": self._coerce_str_list(lower.get("misappropriation_types")),
+            "risk_indicators": self._coerce_str_list(lower.get("risk_indicators")),
+            "explanation": str(explanation).strip(),
+        }
+
+    def _types_mentioned_in_text(self, text: str, taxonomy: Dict[str, Any]) -> List[str]:
+        names = list((taxonomy.get("misappropriation_types") or {}).keys())
+        found: List[str] = []
+        for name in names:
+            if name in text:
+                found.append(name)
+                continue
+            spaced = name.replace("_", " ")
+            if spaced in text:
+                found.append(name)
+        return found
+
+    def _parse_analysis_payload(
+        self, response: str, taxonomy: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """Turn model text into normalized analysis fields (JSON first, then labels)."""
+        text = response.strip()
+        stripped = self._strip_json_code_fences(text)
+        for candidate in reversed(self._iter_balanced_json_objects(stripped)):
+            try:
+                data = json.loads(candidate)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(data, dict):
+                normalized = self._normalize_analysis_dict(data)
+                if not normalized["misappropriation_types"]:
+                    normalized["misappropriation_types"] = self._types_mentioned_in_text(
+                        candidate, taxonomy
+                    )
+                if normalized["explanation"] or normalized["misappropriation_types"]:
+                    return normalized
+        fallback = self._parse_text_response(text, taxonomy)
+        if not fallback["misappropriation_types"]:
+            fallback["misappropriation_types"] = self._types_mentioned_in_text(text, taxonomy)
+        return fallback
+
     def _parse_llm_response(self, response: str, account: Dict[str, Any], taxonomy: Dict[str, Any]) -> Dict[str, Any]:
         """Parse LLM response and extract matches and risk assessment."""
         logger.info(f"📊 {self.name}: Parsing LLM response")
         
         try:
-            # Look for JSON in the response
-            json_match = re.search(r'\{.*\}', response, re.DOTALL)
-            if json_match:
-                json_str = json_match.group()
-                try:
-                    analysis_data = json.loads(json_str)
-                except json.JSONDecodeError:
-                    # Fallback to text parsing
-                    analysis_data = self._parse_text_response(response)
-            else:
-                analysis_data = self._parse_text_response(response)
+            analysis_data = self._parse_analysis_payload(response, taxonomy)
             
             # Extract matches
             matches = []
@@ -393,12 +517,16 @@ Focus on identifying specific misappropriation types from the taxonomy that coul
                     matches.append(match)
             
             # Create risk assessment
+            risk_level = self._normalize_risk_level(analysis_data.get('risk_level'))
+            confidence = self._coerce_confidence(analysis_data.get('confidence'))
+            explanation = analysis_data.get('explanation') or response.strip()
+
             risk_assessment = {
                 'account_name': account['name'],
-                'risk_level': analysis_data.get('risk_level', 'LOW'),
-                'confidence': analysis_data.get('confidence', 0.5),
+                'risk_level': risk_level,
+                'confidence': confidence,
                 'matches_count': len(matches),
-                'explanation': analysis_data.get('explanation', '')
+                'explanation': explanation
             }
             
             return {
@@ -419,29 +547,56 @@ Focus on identifying specific misappropriation types from the taxonomy that coul
                 }
             }
     
-    def _parse_text_response(self, response: str) -> Dict[str, Any]:
-        """Parse text response when JSON parsing fails."""
-        # Simple text parsing fallback
+    def _parse_text_response(
+        self, response: str, taxonomy: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        """Parse labeled prose when the model did not return clean JSON."""
         risk_level = 'LOW'
         confidence = 0.5
-        misappropriation_types = []
-        risk_indicators = []
+        misappropriation_types: List[str] = []
+        risk_indicators: List[str] = []
         explanation = response
-        
-        # Look for risk level indicators
-        if 'HIGH' in response.upper():
-            risk_level = 'HIGH'
-        elif 'MEDIUM' in response.upper():
-            risk_level = 'MEDIUM'
-        
-        # Look for confidence indicators
-        confidence_match = re.search(r'confidence[:\s]*(\d+\.?\d*)', response, re.IGNORECASE)
+
+        labeled_risk = re.search(
+            r"(?:\*\*)?(?:Risk Level|Overall Risk)(?:\*\*)?\s*[:=\-]\s*\**\s*(HIGH|MEDIUM|LOW)\b",
+            response,
+            re.IGNORECASE,
+        )
+        if labeled_risk:
+            risk_level = labeled_risk.group(1).upper()
+        else:
+            jsonish_risk = re.search(
+                r'"risk_level"\s*:\s*"(HIGH|MEDIUM|LOW)"',
+                response,
+                re.IGNORECASE,
+            )
+            if jsonish_risk:
+                risk_level = jsonish_risk.group(1).upper()
+
+        confidence_match = re.search(
+            r'(?:\*\*)?(?:Confidence|"confidence")(?:\*\*)?\s*[:=]\s*(\d+\.?\d*)',
+            response,
+            re.IGNORECASE,
+        )
         if confidence_match:
-            try:
-                confidence = float(confidence_match.group(1))
-            except ValueError:
-                pass
-        
+            confidence = self._coerce_confidence(confidence_match.group(1))
+
+        types_block = re.search(
+            r"(?:\*\*)?(?:Misappropriation Types|misappropriation_types)(?:\*\*)?\s*[:=\-]\s*(\[[^\]]+\])",
+            response,
+            re.IGNORECASE | re.DOTALL,
+        )
+        if types_block:
+            misappropriation_types = self._coerce_str_list(types_block.group(1))
+
+        indicators_block = re.search(
+            r"(?:\*\*)?(?:Risk Indicators|risk_indicators)(?:\*\*)?\s*[:=\-]\s*(\[[^\]]+\])",
+            response,
+            re.IGNORECASE | re.DOTALL,
+        )
+        if indicators_block:
+            risk_indicators = self._coerce_str_list(indicators_block.group(1))
+
         return {
             'risk_level': risk_level,
             'confidence': confidence,

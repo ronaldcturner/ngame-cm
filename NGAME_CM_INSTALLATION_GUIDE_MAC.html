@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>NGAME-CM — Installation Guide (macOS only)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  @page { margin: 0.7in; }
+  html, body, h1, h2, h3, h4, h5, h6, table, th, td, p, li, blockquote {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body {
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #111;
+    max-width: 8.2in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+  h1 { font-size: 20pt; border-bottom: 2px solid #1e3a5f; padding-bottom: 0.25em; }
+  h2 { font-size: 14pt; margin-top: 1.4em; color: #1e3a5f; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin-top: 1em; page-break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 0.75em 0; font-size: 10pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #ccc; padding: 0.35em 0.5em; text-align: left; vertical-align: top; }
+  th { background: #eef3f8; }
+  blockquote { margin: 0.75em 0; padding: 0.5em 1em; border-left: 4px solid #1e3a5f; background: #f9fafb; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: #f3f4f6; padding: 0.1em 0.25em; border-radius: 3px; }
+  pre { background: #f3f4f6; padding: 0.75em 1em; overflow-x: auto; page-break-inside: avoid; border: 1px solid #e5e7eb; }
+  pre code { background: none; padding: 0; }
+  ul, ol { padding-left: 1.4em; }
+  hr { border: none; border-top: 1px solid #d1d5db; margin: 1.5em 0; }
+  .print-hint { font-size: 9pt; color: #555; border: 1px dashed #999; padding: 0.5em; margin-bottom: 1em; }
+  @media print {
+    .print-hint { display: none; }
+    body { padding: 0; }
+    a { color: inherit; text-decoration: none; }
+  }
+  </style>
+</head>
+<body>
+<p class="print-hint"><strong>macOS only — not the first production host.</strong> Print / PDF: File → Print → Save as PDF. Follow the steps top to bottom. Do not open the PC guide while installing.</p>
+<header id="title-block-header">
+<h1 class="title">NGAME-CM — Installation Guide (macOS only)</h1>
+</header>
+<p><strong>Status:</strong> Separate Mac guide. <strong>Not</strong> the
+first production host. The first production machine is the Windows mini
+PC, and that install uses <code>NGAME_CM_INSTALLATION_GUIDE_PC.md</code>
+only. Do not follow this file on that PC.</p>
+<p><strong>LaunchAgent steps (dashboard and scheduler) are untested
+draft.</strong> They are written so a Mac install does not borrow the PC
+file. They have not been the production prove.</p>
+<p><strong>Audience:</strong> Technical consultant installing NGAME-CM
+on a <strong>macOS</strong> host that stays on (macOS 12 Monterey or
+later). Use <strong>Terminal</strong>.</p>
+<p><strong>Not for:</strong> The Financially Responsible Person (FRP).
+The FRP does not install this, does not open Terminal, and does not
+click once per business day.</p>
+<p><strong>Not in this file:</strong> Windows, Wave, QuickBooks sandbox
+/ Development keys, email setup, or any other NGAME document. This is
+the <strong>customer go-live</strong> path: live QuickBooks Online,
+Production keys, one ngrok Connect click, then an unattended daily
+picture.</p>
+<hr />
+<h2 id="how-to-use-this-file-read-this-once">How to use this file (read
+this once)</h2>
+<ol type="1">
+<li>Keep <strong>this</strong> file open (or print the HTML). Start at
+<strong>Step 1</strong>. Do every step in order. Do not skip.</li>
+<li>After each step: if it worked, go to the next numbered step. If it
+failed, use the <strong>If this fails</strong> table <strong>under that
+same step</strong>, then continue.</li>
+<li>Do <strong>not</strong> open the PC guide, the combined installation
+guide, <code>IMPLEMENTATION_GUIDE.md</code>, or
+<code>NGROK_COOKBOOK.md</code> while you are installing. ngrok is
+<strong>in this file</strong>.</li>
+<li>There are no “go do section X then return here” links. There is no
+Track A / Track B choice. There is no Windows column.</li>
+<li>If you are sitting at the Windows mini PC, stop. Close this file.
+Use the PC guide.</li>
+</ol>
+<p><strong>The order you will follow</strong></p>
+<ol type="1">
+<li>Terminal → 2. Sleep off → 3. Python → 4. Git → 5. Clone → 6. Virtual
+environment → 7–8. Production keys → 9–12. ngrok → 13–17. One Connect
+click → 18. Sandbox leftovers → 19–21. Ollama → 22. CM config (still
+off) → 23–25. Dashboard lamp → 26–28. Scheduler (idles) → 29. Lock → 30.
+One consultant picture → 31. Arm the 14-day clock → 32. What you say to
+the FRP → 33. Leave-site checklist.</li>
+</ol>
+<p>You will <strong>not</strong> finish the 14 days during the visit.
+You do not tell the site CM is done until a later run of
+<code>python3 ngame_soak_check.py</code> prints
+<code>gate: PASSED</code>.</p>
+<hr />
+<h2 id="what-you-are-installing">What you are installing</h2>
+<p>NGAME-CM is automated ongoing snapshot surveillance. It notifies the
+FRP of meaningfully anomalous ledger-profile events. It does not see
+every QuickBooks save, does not ingest Audit Log, and does not perform a
+formal audit.</p>
+<p>On this install, “notifies” means the dashboard <strong>lamp</strong>
+on this Mac: last run, last result, how many scheduled days succeeded in
+a row, and when the next run is due. Email is not part of this install.
+Do not tell the site that mail is sending.</p>
+<p>Say this to a customer, and stop:</p>
+<blockquote>
+<p>We do not wiretap QuickBooks. We take a scheduled picture of the
+books, compare it to the learned profile, and notify you if that picture
+looks meaningfully off. We do not see every save, and we do not replace
+the QuickBooks Audit Log.</p>
+</blockquote>
+<p>NGAME-CM runs on <strong>one machine</strong>: this Mac, and it stays
+on. The bookkeeper’s PC gets <strong>no</strong> NGAME software.</p>
+<pre><code>Bookkeeper&#39;s computer
+  └─ browser → QuickBooks Online (cloud)
+                      ↑
+This Mac (does not sleep)
+  └─ Clock → scheduler + lock → Intuit API (read-only)
+         → same CPI path as Classic → journal + files → dashboard lamp</code></pre>
+<table>
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This clone, Python, Ollama</td>
+<td>This Mac. Folder <code>~/Documents/ngame-cm</code></td>
+</tr>
+<tr>
+<td>ngrok</td>
+<td>This Mac, <strong>only</strong> for the one Connect click. Then you
+stop it</td>
+</tr>
+<tr>
+<td><code>quickbooks_config.json</code></td>
+<td>This Mac. Secrets. Not in <code>ngame_cm_config.json</code></td>
+</tr>
+<tr>
+<td>Dashboard lamp</td>
+<td><code>http://localhost:5001/dashboard</code> on
+<strong>this</strong> Mac</td>
+</tr>
+<tr>
+<td>Bookkeeper / other computers</td>
+<td><strong>No NGAME install</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The process listens on <code>0.0.0.0:5001</code>. There is no login
+yet. Do not treat a LAN address as a feature. Do not port-forward it.
+The bookmark is localhost on this Mac.</p>
+<p>Do not install by editing a Classic <code>Documents/ngame</code>
+folder or an NGAME-POC checkout. Clone <strong>ngame-cm</strong> into
+its own folder.</p>
+<p>Do not change extraction, CPI, z-score thresholds, or the 30-day
+window. Aligning the Ollama model name in Step 21 is allowed. Retuning
+the detector is not.</p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 31%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Task</th>
+<th>You</th>
+<th>FRP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install, OAuth, sleep off, scheduler</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Click to take the daily picture</td>
+<td><strong>No</strong></td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>Read the lamp if they are at this Mac</td>
+<td>Optional</td>
+<td>Yes, when they look. Not a daily click</td>
+</tr>
+<tr>
+<td>Audit Log</td>
+<td>Advise</td>
+<td>Still in the QuickBooks browser</td>
+</tr>
+<tr>
+<td>Email / SMS</td>
+<td>Not this install</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Production values you need before Step 8</strong></p>
+<p>Audithentic sends two strings out of band (not GitHub, not the
+example JSON):</p>
+<ol type="1">
+<li><strong>Production Client ID</strong></li>
+<li><strong>Production Client Secret</strong></li>
+</ol>
+<p>The callback URL does not exist until Step 13 on this Mac. You
+register it during the visit (Step 15), after ngrok shows
+Forwarding.</p>
+<hr />
+<h2 id="what-you-need-in-hand-do-not-start-step-1-without-these">What
+you need in hand (do not start Step 1 without these)</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />This is a <strong>Mac</strong>
+(macOS 12 or later) that can stay on, not the bookkeeper PC, not the
+Windows mini PC</label></li>
+<li><label><input type="checkbox" />It can stay plugged in and logged
+in</label></li>
+<li><label><input type="checkbox" />Stable internet</label></li>
+<li><label><input type="checkbox" />You will use
+<strong>Terminal</strong></label></li>
+<li><label><input type="checkbox" />Customer approved
+<strong>read-only</strong> API access to the <strong>live</strong> QBO
+company</label></li>
+<li><label><input type="checkbox" /><strong>Production Client ID and
+Production Client Secret</strong></label></li>
+<li><label><input type="checkbox" />An <strong>Audithentic
+owner</strong> can add a Redirect URI during the visit</label></li>
+<li><label><input type="checkbox" />A <strong>Company Admin</strong> or
+<strong>Master Admin</strong> of the <strong>live</strong> company will
+click Connect</label></li>
+<li><label><input type="checkbox" />You have or will create a
+<strong>free ngrok account</strong> (that is not an Intuit
+account)</label></li>
+</ul>
+<p>If any box is empty, stop and get it. Then start Step 1.</p>
+<hr />
+<h2 id="step-1-open-terminal-the-right-way">Step 1 — Open Terminal the
+right way</h2>
+<ol type="1">
+<li>Press <strong>⌘Space</strong>, type <code>Terminal</code>, press
+Return.</li>
+<li>Do not paste PowerShell from the PC guide into this Mac.</li>
+<li>Leave this window open.</li>
+</ol>
+<p><strong>If this fails</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You are in a Windows remote session</td>
+<td>Stop. Use the PC guide on the mini PC.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> You have a Terminal prompt (often
+<code>%</code>).</p>
+<hr />
+<h2 id="step-2-this-mac-must-not-sleep">Step 2 — This Mac must not
+sleep</h2>
+<p>The daily picture happens only if this machine is awake at the hour
+you set in Step 22. The display may sleep. The system may not.</p>
+<ol type="1">
+<li>Leave it on power.</li>
+<li><strong>System Settings → Energy</strong> (wording may be Battery or
+Lock Screen). Turn on <strong>Prevent automatic sleeping when the
+display is off</strong> for a desktop or Mac mini.</li>
+<li>Confirm:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pmset</span> <span class="at">-g</span></span></code></pre></div>
+<p>You want <code>sleep 0</code> on power. To set it:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> pmset <span class="at">-c</span> sleep 0 disksleep 0</span></code></pre></div>
+<p>After a reboot, run <code>pmset -g</code> again.</p>
+<p>A laptop with the lid closed is not this install. A UPS is later. Do
+not stop to buy one.</p>
+<p><strong>Done when:</strong> <code>pmset -g</code> shows
+<code>sleep 0</code> on charger power.</p>
+<hr />
+<h2 id="step-3-install-python-3.10-or-later">Step 3 — Install Python
+3.10 or later</h2>
+<p>Use <code>python3</code>, not Windows <code>python</code>.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span></code></pre></div>
+<p>If that fails, install from <a
+href="https://python.org/downloads">python.org/downloads</a> or:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install python@3.13</span></code></pre></div>
+<p>Close Terminal and open a new window, then
+<code>python3 --version</code> again. You need <strong>3.10</strong> or
+later.</p>
+<p><strong>Done when:</strong> <code>python3 --version</code> prints
+3.10 or later.</p>
+<hr />
+<h2 id="step-4-install-git">Step 4 — Install Git</h2>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span></span></code></pre></div>
+<p>If Git is missing:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">xcode-select</span> <span class="at">--install</span></span></code></pre></div>
+<p>Open a new Terminal window and run <code>git --version</code>
+again.</p>
+<p><strong>Done when:</strong> <code>git --version</code> prints a
+version.</p>
+<hr />
+<h2 id="step-5-clone-ngame-cm-into-documents">Step 5 — Clone NGAME-CM
+into Documents</h2>
+<p>Do not clone <code>ngame.git</code>. Do not reuse
+<code>~/Documents/ngame</code> if that folder is Classic.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Documents</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ronaldcturner/ngame-cm.git</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ngame-cm</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div>
+<p><code>pwd</code> should end in <code>/ngame-cm</code>. Write that
+full path down. Later plists need it. Example:
+<code>/Users/you/Documents/ngame-cm</code>. Call it
+<strong>INSTALL_PATH</strong>. It must not be an NGAME-POC path.</p>
+<p><strong>If this fails</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>destination path 'ngame-cm' already exists</code></td>
+<td><code>mv ngame-cm ngame-cm-old</code> then clone again.</td>
+</tr>
+<tr>
+<td><code>ls quickbooks_config.example.json</code> fails</td>
+<td><code>cd ~/Documents/ngame-cm</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> <code>pwd</code> ends in
+<code>/ngame-cm</code> and
+<code>ls quickbooks_config.example.json</code> finds the file.</p>
+<hr />
+<h2 id="step-6-create-the-virtual-environment-and-install-packages">Step
+6 — Create the virtual environment and install packages</h2>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">--upgrade</span> pip</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> ngame_ui/requirements.txt</span></code></pre></div>
+<p>The prompt must show <code>(.venv)</code>. Allow several minutes. New
+Terminal windows need <code>source .venv/bin/activate</code> again.</p>
+<p><strong>Done when:</strong> Both installs finished and the prompt
+shows <code>(.venv)</code>.</p>
+<hr />
+<h2 id="step-7-create-quickbooks_config.json">Step 7 — Create
+<code>quickbooks_config.json</code></h2>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> quickbooks_config.example.json quickbooks_config.json</span></code></pre></div>
+<p>There is no file named <code>quickbooks_api</code>. That name is a
+block inside <code>quickbooks_config.json</code>.</p>
+<p><strong>Done when:</strong> <code>ls quickbooks_config.json</code>
+finds the file in <code>ngame-cm</code>.</p>
+<hr />
+<h2 id="step-8-fill-production-keys-leave-redirect_uri-for-step-14">Step
+8 — Fill Production keys (leave <code>redirect_uri</code> for Step
+14)</h2>
+<ol type="1">
+<li>Open <code>~/Documents/ngame-cm/quickbooks_config.json</code>.</li>
+<li>Inside <code>"quickbooks_api"</code> set:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client_id</code></td>
+<td>Production Client ID</td>
+</tr>
+<tr>
+<td><code>client_secret</code></td>
+<td>Production Client Secret</td>
+</tr>
+<tr>
+<td><code>environment</code></td>
+<td><code>production</code></td>
+</tr>
+<tr>
+<td><code>redirect_uri</code></td>
+<td>Leave until Step 14</td>
+</tr>
+<tr>
+<td><code>realm_id</code>, <code>access_token</code>,
+<code>refresh_token</code></td>
+<td><code>""</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>Save. Do not paste Development keys.</li>
+</ol>
+<p><strong>If this fails</strong></p>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You only have sandbox keys</td>
+<td>Stop. Get the Production values.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> Production client id, secret, and
+<code>"environment": "production"</code> are saved. Tokens are
+empty.</p>
+<hr />
+<h2 id="step-9-install-ngrok-once-on-this-mac">Step 9 — Install ngrok
+(once on this Mac)</h2>
+<p>Intuit Production redirect URIs must be <strong>https</strong>. ngrok
+is a temporary tunnel to port <strong>8000</strong> for
+<strong>one</strong> Connect click. After tokens exist you stop it. The
+scheduler does not open a browser later. If a token dies, you come back
+and repeat the Connect click.</p>
+<p>Install from <a
+href="https://ngrok.com/download">ngrok.com/download</a> (macOS),
+or:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install ngrok</span></code></pre></div>
+<p><strong>Done when:</strong> The install finished. You will prove
+<code>ngrok version</code> in Step 11 after a new Terminal window.</p>
+<hr />
+<h2 id="step-10-close-terminal-and-open-a-new-window">Step 10 — Close
+Terminal and open a new window</h2>
+<ol type="1">
+<li>Quit Terminal completely.</li>
+<li>Open a new Terminal window.</li>
+<li>Run:</li>
+</ol>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Documents/ngame-cm</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div>
+<p><strong>Done when:</strong> <code>pwd</code> ends in
+<code>/ngame-cm</code>.</p>
+<hr />
+<h2 id="step-11-confirm-ngrok-is-on-path">Step 11 — Confirm ngrok is on
+PATH</h2>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> version</span></code></pre></div>
+<p><strong>If this fails</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ngrok: command not found</code></td>
+<td>Repeat Step 9, then open a <strong>new</strong> Terminal
+window.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> <code>ngrok version</code> prints a
+version.</p>
+<hr />
+<h2 id="step-12-save-the-ngrok-authtoken">Step 12 — Save the ngrok
+authtoken</h2>
+<ol type="1">
+<li>Sign up or sign in at <a href="https://ngrok.com">ngrok.com</a>.
+This is not Intuit.</li>
+<li>Copy the token from <a
+href="https://dashboard.ngrok.com/get-started/your-authtoken">dashboard.ngrok.com/get-started/your-authtoken</a>.</li>
+<li>In Terminal:</li>
+</ol>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> config add-authtoken <span class="st">&quot;YOUR_AUTHTOKEN&quot;</span></span></code></pre></div>
+<p><strong>Done when:</strong> Terminal says <strong>Authtoken
+saved</strong>.</p>
+<hr />
+<h2 id="step-13-start-the-tunnel-in-window-a-leave-it-running">Step 13 —
+Start the tunnel in Window A (leave it running)</h2>
+<p>This Terminal is <strong>Window A</strong>.</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 8000</span></code></pre></div>
+<p>The tunnel is running only if you see <strong>Forwarding</strong> and
+you are <strong>not</strong> back at a shell prompt.</p>
+<p>Copy the <strong>https</strong> host character for character. Do not
+press Ctrl+C.</p>
+<p><strong>If this fails</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>authentication failed</td>
+<td>Finish Step 12, then <code>ngrok http 8000</code> again.</td>
+</tr>
+<tr>
+<td>Address already in use</td>
+<td>Free port 8000, then retry.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> Window A shows a live https Forwarding
+URL and the prompt has not returned.</p>
+<hr />
+<h2 id="step-14-write-the-callback-url-into-quickbooks_config.json">Step
+14 — Write the callback URL into
+<code>quickbooks_config.json</code></h2>
+<p>The JSON value is the Forwarding host plus <code>/callback</code>.
+Example:</p>
+<pre class="text"><code>https://abcd1234.ngrok-free.app/callback</code></pre>
+<p>https only. No trailing slash.</p>
+<ol type="1">
+<li>Set <code>redirect_uri</code> inside <code>"quickbooks_api"</code>
+to that string.</li>
+<li>Save.</li>
+<li>Leave Window A on the ngrok panel.</li>
+</ol>
+<p><strong>Done when:</strong> JSON matches today’s host plus
+<code>/callback</code>, and Window A is still the panel.</p>
+<hr />
+<h2
+id="step-15-put-todays-callback-on-the-intuit-production-redirect-uris-list">Step
+15 — Put today’s callback on the Intuit Production Redirect URIs
+list</h2>
+<p>Window A stays on the ngrok panel.</p>
+<ol type="1">
+<li>Sign in at <a
+href="https://developer.intuit.com">developer.intuit.com</a> with the
+Audithentic <strong>developer</strong> account.</li>
+<li>Open the NGAME app. Stay on <strong>Production</strong>.</li>
+<li>If today’s <code>https://…/callback</code> is not on
+<strong>Redirect URIs</strong>, add it and <strong>Save</strong>.
+Refresh and confirm.</li>
+</ol>
+<p>Do not run Step 16 until it is listed.</p>
+<p><strong>Done when:</strong> Today’s callback is on the Production
+list, JSON matches it, and Window A is still the panel.</p>
+<hr />
+<h2 id="step-16-open-window-b-and-start-the-oauth-listener">Step 16 —
+Open Window B and start the OAuth listener</h2>
+<p>Keep Window A on the ngrok panel. Open a <strong>second</strong>
+Terminal. This is Window B.</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Documents/ngame-cm</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> run_data_extraction.py</span></code></pre></div>
+<p>The listener lasts about <strong>three minutes</strong>. Go straight
+to Step 17.</p>
+<p><strong>Done when:</strong> Window A is still ngrok. Window B is
+running <code>run_data_extraction.py</code>.</p>
+<hr />
+<h2 id="step-17-finish-connect-in-the-browser">Step 17 — Finish Connect
+in the browser</h2>
+<ol type="1">
+<li>Sign in at <a href="https://qbo.intuit.com">qbo.intuit.com</a> if
+asked. Choose the <strong>live</strong> company.</li>
+<li>Connect as Company Admin or Master Admin.</li>
+<li>If ngrok shows <strong>You are about to visit</strong>, click
+<strong>Visit Site</strong>.</li>
+<li>Success is <strong>NGAME: OAuth complete. You can close this
+tab.</strong></li>
+</ol>
+<p>A 502 after that success line is normal. A 502 before success means
+the listener died: rerun <code>python3 run_data_extraction.py</code> in
+Window B and Connect immediately.</p>
+<p><strong>Done when:</strong> The browser says OAuth complete.</p>
+<hr />
+<h2 id="step-18-stop-ngrok-and-confirm-tokens">Step 18 — Stop ngrok and
+confirm tokens</h2>
+<ol type="1">
+<li>In Window A, press <strong>Ctrl+C</strong>.</li>
+<li>Confirm <code>access_token</code>, <code>refresh_token</code>, and
+<code>realm_id</code> are non-empty and <code>environment</code> is
+<code>production</code>.</li>
+</ol>
+<p>A later dead token is <code>reconnect_required</code> in the journal.
+Repeat Steps 13–17 in person. The scheduler will not open a browser.</p>
+<p><strong>Done when:</strong> Tokens and <code>realm_id</code> are
+filled, and ngrok is stopped.</p>
+<hr />
+<h2 id="step-19-rename-leftover-sandbox-files-safe-if-none-exist">Step
+19 — Rename leftover sandbox files (safe if none exist)</h2>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Documents/ngame-cm</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-f</span> NGAME_Training_Matrix.xlsx <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="fu">mv</span> NGAME_Training_Matrix.xlsx NGAME_Training_Matrix_sandbox.xlsx</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-f</span> quickbooks_ontology_Yesterday.ttl <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="fu">mv</span> quickbooks_ontology_Yesterday.ttl quickbooks_ontology_Yesterday_sandbox.ttl</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-f</span> quickbooks_ontology_Today.ttl <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="fu">mv</span> quickbooks_ontology_Today.ttl quickbooks_ontology_Today_sandbox.ttl</span></code></pre></div>
+<p>If a file is missing, that line does nothing. Continue.</p>
+<p><strong>Done when:</strong> Those files were renamed, or they were
+not there.</p>
+<hr />
+<h2 id="step-20-install-ollama">Step 20 — Install Ollama</h2>
+<ol type="1">
+<li>Open <a href="https://ollama.com/download">ollama.com/download</a>.
+Install <strong>Ollama for macOS</strong>. Launch it once. Leave the
+menu-bar icon running.</li>
+<li>In Terminal:</li>
+</ol>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> <span class="at">--version</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span></code></pre></div>
+<p>Training does not need Ollama. Phase II does. If it is down in Phase
+II, the scheduler records <code>ollama_unavailable</code> and does not
+invent a fraud result.</p>
+<p><strong>Done when:</strong> <code>ollama --version</code> works and
+the menu-bar icon is up.</p>
+<hr />
+<h2 id="step-21-pull-the-model-and-align-the-name">Step 21 — Pull the
+model and align the name</h2>
+<p>On a Mac with about 16 GB of RAM, <code>llama3.1:8b</code> matches
+the repo default. On a smaller Mac, pull <code>llama2:7b</code> and set
+the file to that tag. The pull tag and <code>self.model_name</code> must
+match. This is not a change to CPI or z thresholds.</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull llama3.1:8b</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> list</span></code></pre></div>
+<p>Edit <code>ngame_llm_analysis_agent.py</code> only if the NAME column
+is not already <code>llama3.1:8b</code>. Do not set
+<code>email_enabled</code> to true in
+<code>ngame_management_warning_agent.py</code>. Leave it false.</p>
+<p><strong>Done when:</strong> <code>ollama list</code> and
+<code>self.model_name</code> are the same tag.</p>
+<hr />
+<h2 id="step-22-smoke-test-ollama-then-set-the-cm-clock-file">Step 22 —
+Smoke-test Ollama, then set the CM clock file</h2>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> run llama3.1:8b <span class="st">&quot;Reply with the single word OK.&quot;</span></span></code></pre></div>
+<p>Use the tag you actually pulled. Exit with <code>/bye</code> or
+Ctrl+D.</p>
+<p>Edit <code>~/Documents/ngame-cm/ngame_cm_config.json</code>. No
+secrets. Set the site’s zone and an hour after the bookkeeper usually
+posts. Leave the scheduler <strong>off</strong>:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;timezone&quot;</span><span class="fu">:</span> <span class="st">&quot;America/Los_Angeles&quot;</span><span class="fu">,</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;run_hour_local&quot;</span><span class="fu">:</span> <span class="dv">18</span><span class="fu">,</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;phase1_weekdays_only&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;phase2_every_calendar_day&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;dashboard_is_launcher&quot;</span><span class="fu">:</span> <span class="kw">true</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>enabled</code> stays <strong>false</strong> until Step 31.</p>
+<p><strong>Done when:</strong> Ollama answered, and the JSON file is
+saved with <code>enabled</code> false.</p>
+<hr />
+<h2 id="step-23-start-the-dashboard-by-hand-once">Step 23 — Start the
+dashboard by hand once</h2>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Documents/ngame-cm</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ngame_ui</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> app-simple.py</span></code></pre></div>
+<p>Open <strong>http://localhost:5001/dashboard</strong>. Four lamp
+fields may be dashes. The green button says <strong>Consultant
+override</strong>. That is not the FRP’s daily button.</p>
+<p><code>GET /api/...</code> lines are the page refreshing. Press
+<strong>Ctrl+C</strong> when the page has loaded.</p>
+<p><strong>Done when:</strong> The dashboard loaded, and you stopped it
+with Ctrl+C.</p>
+<hr />
+<h2 id="step-24-dashboard-launchagent-untested-draft">Step 24 —
+Dashboard LaunchAgent (untested draft)</h2>
+<p>This step has not been the production prove. Check it on this Mac
+before you rely on it.</p>
+<p>Replace every <code>/Users/you/Documents/ngame-cm</code> below with
+<strong>INSTALL_PATH</strong> from Step 5.</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/Library/LaunchAgents</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/Documents/ngame-cm/logs</span></code></pre></div>
+<p>Create <code>~/Library/LaunchAgents/com.ngame.dashboard.plist</code>
+with this contents (five paths, all INSTALL_PATH):</p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span> <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span> <span class="ot">encoding=</span><span class="st">&quot;UTF-8&quot;</span><span class="fu">?&gt;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> <span class="dt">plist</span> PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;<span class="dt">&gt;</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">plist</span> <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span>&gt;</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">dict</span>&gt;</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;Label&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">string</span>&gt;com.ngame.dashboard&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;ProgramArguments&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">array</span>&gt;</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm/.venv/bin/python3&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm/ngame_ui/app-simple.py&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>  &lt;/<span class="kw">array</span>&gt;</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;WorkingDirectory&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm/ngame_ui&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;RunAtLoad&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">true</span>/&gt;</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;KeepAlive&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">true</span>/&gt;</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;StandardOutPath&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm/logs/dashboard.log&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;StandardErrorPath&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm/logs/dashboard.err.log&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">dict</span>&gt;</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">plist</span>&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> load ~/Library/LaunchAgents/com.ngame.dashboard.plist</span></code></pre></div>
+<p>Open <strong>http://localhost:5001/dashboard</strong>. If it fails,
+read <code>logs/dashboard.err.log</code>. A wrong INSTALL_PATH is the
+usual cause.</p>
+<p><strong>Done when:</strong> The page loads from the LaunchAgent, with
+no Terminal left running <code>app-simple.py</code>.</p>
+<hr />
+<h2 id="step-25-confirm-the-dashboard-survives-login">Step 25 — Confirm
+the dashboard survives login</h2>
+<p>Log out and back in, or reboot. Open
+<strong>http://localhost:5001/dashboard</strong>. It should load with no
+Terminal. Run <code>pmset -g</code> again and confirm
+<code>sleep 0</code>.</p>
+<p><strong>Done when:</strong> After login, the lamp loads by
+itself.</p>
+<hr />
+<h2 id="step-26-confirm-the-scheduler-idles">Step 26 — Confirm the
+scheduler idles</h2>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Documents/ngame-cm</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ngame_scheduler.py <span class="at">--once</span></span></code></pre></div>
+<p>You want <code>enabled</code> false and idle. If it pulls QuickBooks,
+set <code>enabled</code> back to false and stop.</p>
+<p><strong>Done when:</strong> <code>--once</code> idles.</p>
+<hr />
+<h2 id="step-27-scheduler-launchagent-untested-draft">Step 27 —
+Scheduler LaunchAgent (untested draft)</h2>
+<p>Working directory is the <strong>repository root</strong>, not
+<code>ngame_ui</code>. Substitute INSTALL_PATH (five paths).</p>
+<p>Create
+<code>~/Library/LaunchAgents/com.ngame.scheduler.plist</code>:</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span> <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span> <span class="ot">encoding=</span><span class="st">&quot;UTF-8&quot;</span><span class="fu">?&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> <span class="dt">plist</span> PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;<span class="dt">&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">plist</span> <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span>&gt;</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">dict</span>&gt;</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;Label&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">string</span>&gt;com.ngame.scheduler&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;ProgramArguments&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">array</span>&gt;</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm/.venv/bin/python3&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm/ngame_scheduler.py&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>  &lt;/<span class="kw">array</span>&gt;</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;WorkingDirectory&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;EnvironmentVariables&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">dict</span>&gt;</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">key</span>&gt;NGAME_UNATTENDED&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span>&gt;1&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>  &lt;/<span class="kw">dict</span>&gt;</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;RunAtLoad&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">true</span>/&gt;</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;KeepAlive&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">true</span>/&gt;</span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;StandardOutPath&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm/logs/scheduler.log&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">key</span>&gt;StandardErrorPath&lt;/<span class="kw">key</span>&gt;</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">string</span>&gt;/Users/you/Documents/ngame-cm/logs/scheduler.err.log&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">dict</span>&gt;</span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">plist</span>&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> load ~/Library/LaunchAgents/com.ngame.scheduler.plist</span></code></pre></div>
+<p>Do not add a crontab line that runs
+<code>ngame_dual_mode.py</code>.</p>
+<p><strong>Done when:</strong> <code>logs/scheduler.log</code> shows
+idle (<code>enabled</code> false).</p>
+<hr />
+<h2 id="step-28-confirm-the-scheduler-survives-login">Step 28 — Confirm
+the scheduler survives login</h2>
+<p>Log out and back in. <code>logs/scheduler.log</code> should still
+show idle. The lamp should still load. If the log shows a QuickBooks
+pull, <code>enabled</code> was turned on too early. Set it false and
+reload the agent:</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> unload ~/Library/LaunchAgents/com.ngame.scheduler.plist</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> load ~/Library/LaunchAgents/com.ngame.scheduler.plist</span></code></pre></div>
+<p><strong>Done when:</strong> After login, the scheduler log shows idle
+and the lamp loads.</p>
+<hr />
+<h2 id="step-29-prove-the-lock">Step 29 — Prove the lock</h2>
+<p>Before Step 31. From <code>ngame-cm</code> with the venv active:</p>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> run_training_flow.py</span></code></pre></div>
+<p>While it runs, start a second one. The second must exit
+<strong>2</strong> and print
+<code>NGAME pipeline already running</code>. Wait until the first
+finishes.</p>
+<p><strong>Done when:</strong> The second start was refused.</p>
+<hr />
+<h2 id="step-30-one-consultant-picture-before-the-14-days">Step 30 — One
+consultant picture, before the 14 days</h2>
+<p>If Step 29 already finished a live day, confirm
+<code>NGAME_Training_Matrix.xlsx</code> exists and do not run another.
+Otherwise run one Consultant override or one
+<code>python3 run_training_flow.py</code> now, with <code>enabled</code>
+still false.</p>
+<p>A successful click after the clock is armed fails the 14-day
+proof.</p>
+<p><strong>Done when:</strong> One live picture succeeded, and
+<code>enabled</code> is still false.</p>
+<hr />
+<h2 id="step-31-arm-the-clock-then-leave-it-alone">Step 31 — Arm the
+clock, then leave it alone</h2>
+<ol type="1">
+<li>In <code>ngame_cm_config.json</code> set
+<code>"dashboard_is_launcher": false</code> and
+<code>"enabled": true</code>.</li>
+<li>Reload the scheduler:</li>
+</ol>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> unload ~/Library/LaunchAgents/com.ngame.scheduler.plist</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> load ~/Library/LaunchAgents/com.ngame.scheduler.plist</span></code></pre></div>
+<ol start="3" type="1">
+<li><code>logs/scheduler.log</code> must stop saying it will idle. It
+waits until <code>run_hour_local</code>.</li>
+<li>Do not click. Do not run the training or fraud scripts to help a day
+along.</li>
+</ol>
+<p><strong>One planned failure, early.</strong> A FAIL day is not one of
+the fourteen. The fourteen are the successes after the Mac recovers by
+itself.</p>
+<ul>
+<li>Phase I: unplug the network before that day’s hour until the journal
+shows a scheduled FAIL. Stopping Ollama does not count in Phase I.</li>
+<li>Phase II: stop Ollama or unplug the network before that day’s
+hour.</li>
+</ul>
+<p>Restore network and Ollama. Do not click a retry. The next scheduled
+day must succeed on its own.</p>
+<p>When you believe the fourteen are in a row:</p>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Documents/ngame-cm</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> ngame_soak_check.py</span></code></pre></div>
+<p>Claim CM only when it prints <code>gate: PASSED</code>.</p>
+<p><strong>Done when:</strong> The scheduler is running with
+<code>enabled</code> true, the button is hidden, and you know the 14-day
+score is still ahead.</p>
+<hr />
+<h2 id="step-32-what-you-say-to-the-frp">Step 32 — What you say to the
+FRP</h2>
+<p>Do not hand them <code>FRP_OPERATIONS_GUIDE.html</code>. That guide
+still says click every business day. Do not hand them this file.</p>
+<blockquote>
+<p>The computer stays on. It takes one picture of the books each
+scheduled day. You do not click to make that happen. If you open NGAME,
+read the four lines: last run, last result, how many days in a row, next
+time. We do not see every QuickBooks save. The Audit Log is still in
+QuickBooks, and you still review it there. Email is not turned on.</p>
+</blockquote>
+<p>Bookmark on <strong>this Mac</strong>:
+<code>http://localhost:5001/dashboard</code>.</p>
+<p><strong>Done when:</strong> They have heard that paragraph and have
+the localhost bookmark.</p>
+<hr />
+<h2 id="step-33-leave-site-checklist">Step 33 — Leave-site
+checklist</h2>
+<ol type="1">
+<li><label><input type="checkbox" /><code>pmset -g</code> still shows
+<code>sleep 0</code> on power after a reboot.</label></li>
+<li><label><input type="checkbox" />The clone is
+<code>~/Documents/ngame-cm</code>. Classic and NGAME-POC trees were not
+modified.</label></li>
+<li><label><input type="checkbox" />Production tokens are in
+<code>quickbooks_config.json</code>. The CM JSON has no
+secrets.</label></li>
+<li><label><input type="checkbox" />After login, the lamp loads and
+<code>logs/scheduler.log</code> is moving.</label></li>
+<li><label><input type="checkbox" />Nothing in cron runs
+<code>ngame_dual_mode.py</code>.</label></li>
+<li><label><input type="checkbox" />The lock test refused a second run
+before the clock was armed.</label></li>
+<li><label><input type="checkbox" />One live picture succeeded before
+the clock was armed.</label></li>
+<li><label><input type="checkbox" /><code>enabled</code> is true and
+<code>dashboard_is_launcher</code> is false, or your notes say the clock
+is not armed.</label></li>
+<li><label><input type="checkbox" />ngrok is stopped.</label></li>
+<li><label><input type="checkbox" />The FRP heard Step 32. They did not
+receive the Classic daily-click guide.</label></li>
+<li><label><input type="checkbox" />You did not turn on email, a LAN
+login, SMS, or an hourly schedule.</label></li>
+<li><label><input type="checkbox" />You will not claim CM until
+<code>python3 ngame_soak_check.py</code> prints
+<code>gate: PASSED</code>.</label></li>
+</ol>
+<hr />
+<h2 id="after-you-leave-updating-later">After you leave — updating
+later</h2>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Documents/ngame-cm</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull origin main</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> ngame_ui/requirements.txt</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> unload ~/Library/LaunchAgents/com.ngame.dashboard.plist</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> load ~/Library/LaunchAgents/com.ngame.dashboard.plist</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> unload ~/Library/LaunchAgents/com.ngame.scheduler.plist</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="ex">launchctl</span> load ~/Library/LaunchAgents/com.ngame.scheduler.plist</span></code></pre></div>
+<p>Confirm the CM JSON still has this site’s hour, zone, and
+<code>enabled</code> value. This Mac does not <code>git push</code>.</p>
+<hr />
+<h2 id="symptom-index-stay-in-this-file">Symptom index (stay in this
+file)</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python3</code> or <code>git</code> not found</td>
+<td>3–4</td>
+</tr>
+<tr>
+<td>Wrong folder</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>redirect_uri</code> invalid</td>
+<td>8, 14–17</td>
+</tr>
+<tr>
+<td>ngrok not found / not authenticated</td>
+<td>9–13</td>
+</tr>
+<tr>
+<td><code>invalid_grant</code> / <code>reconnect_required</code></td>
+<td>18, then 13–17</td>
+</tr>
+<tr>
+<td>Dashboard will not load</td>
+<td>23–25, then <code>logs/dashboard.err.log</code></td>
+</tr>
+<tr>
+<td>Scheduler still idle after you armed it</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Second run was not refused</td>
+<td>29</td>
+</tr>
+<tr>
+<td><code>gate: NOT PASSED</code></td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>NGAME-CM · macOS installation guide · 2 Oct 2026 · Not the first
+production host · LaunchAgent steps untested · Email is not in this
+file</em></p>
+</body>
+</html>

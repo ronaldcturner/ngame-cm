@@ -258,6 +258,11 @@ class NGameDualMode:
                 },
             }
 
+            from ngame_deep_agent.audit import attach_judgment_audit, patch_management_dashboard
+
+            fraud_results = attach_judgment_audit(fraud_results)
+            patch_management_dashboard(fraud_results.get("judgment_audit") or {})
+
             with open(self.fraud_analysis_file, 'w') as f:
                 json.dump(fraud_results, f, indent=2, default=str)
 

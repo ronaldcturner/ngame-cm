@@ -7,6 +7,7 @@ import os
 import sys
 from typing import Callable, Optional
 
+from ngame_deep_agent.audit import journal_extra_from_fraud_file
 from ngame_run_journal import write_run_record
 from ngame_run_lock import (
     BUSY_EXIT_CODE,
@@ -46,10 +47,12 @@ def cli_guarded_main(main_fn: Callable[[], object], *, trigger: Optional[str] = 
 
     try:
         code = _call_main(main_fn)
+        extra = journal_extra_from_fraud_file() if code == 0 else None
         write_run_record(
             trigger=resolved_trigger,
             ok=(code == 0),
             exit_code=code,
+            extra=extra,
         )
         return code
     except Exception:

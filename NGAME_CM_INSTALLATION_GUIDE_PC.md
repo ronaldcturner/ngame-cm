@@ -666,6 +666,8 @@ ollama list
 
 Do not set `email_enabled` to true in `ngame_management_warning_agent.py`. It defaults to false. Leave it false. Mail is not this install.
 
+**Pilot (teaming test sites only):** Do not set `USE_DEEP_AGENT` for routine operation. To trial the optional deep-agent judgment path, see `ngame_deep_agent/README.md` and `IMPLEMENTATION_GUIDE.md` §6.
+
 ---
 
 ## Step 22 — Smoke-test Ollama, then set the CM clock file

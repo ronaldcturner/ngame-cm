@@ -26,6 +26,7 @@ from typing import Any, Callable, Dict, Optional
 
 from ngame_cm_config import load_cm_config, local_now
 from ngame_env import configure_utf8_stdio, repo_root
+from ngame_deep_agent.audit import journal_extra_from_fraud_file
 from ngame_run_journal import read_last_run, snapshot_pipeline_facts, write_run_record
 from ngame_notify import notify_for_record
 from ngame_run_lock import child_lock_env, try_acquire_pipeline_lock
@@ -203,9 +204,9 @@ def picture_finished_on(day) -> bool:
     return False
 
 
-def journal_scheduled(**kwargs):
+def journal_scheduled(*, extra=None, **kwargs):
     """Journal a scheduled attempt, then notify if the FRP's switches say so."""
-    record = write_run_record(**kwargs)
+    record = write_run_record(extra=extra, **kwargs)
     notify_for_record(record)
     return record
 
@@ -259,11 +260,13 @@ def run_dual_mode() -> tuple[int, Optional[str], str]:
         # poll starts another QuickBooks pull the same evening.
         reason = None if (code == 0 or completed) else classify_pipeline_output(text)
         ok = code == 0 or completed
+        extra = journal_extra_from_fraud_file() if ok else None
         journal_scheduled(
             trigger="schedule",
             ok=ok,
             exit_code=0 if ok else (code if code != 0 else 1),
             skipped_reason=reason,
+            extra=extra,
         )
         return (0 if ok else (code if code != 0 else 1)), reason, text
     finally:

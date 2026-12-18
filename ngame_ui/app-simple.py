@@ -34,6 +34,7 @@ from ngame_dashboard_alerts import (
     format_cc_flags_for_display,
     merge_full_fraud_comparison,
 )
+from ngame_deep_agent.audit import journal_extra_from_fraud_file
 from ngame_run_journal import lamp_status, write_run_record
 from ngame_run_lock import child_lock_env, try_acquire_pipeline_lock
 from ngame_dashboard_category_churn import build_category_day_activity
@@ -760,10 +761,12 @@ def _stream_script(
             },
         )
         if lock_handle is not None:
+            extra = journal_extra_from_fraud_file() if exit_code == 0 else None
             write_run_record(
                 trigger="dashboard",
                 ok=(exit_code == 0),
                 exit_code=exit_code,
+                extra=extra,
             )
 
     except Exception as exc:

@@ -6,10 +6,11 @@ Uses RAG/Ollama LLM to match accounts with Misappropriated Assets taxonomy
 
 import os
 import json
+import logging
+import re
 import requests
 from datetime import datetime
 from typing import Dict, List, Any, Optional
-import logging
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -23,17 +24,59 @@ class NGameLLMAnalysisAgent:
     
     def __init__(self):
         self.name = "NGameLLMAnalysisAgent"
-        self.ollama_base_url = "http://localhost:11434"
-        self.model_name = "llama3.1:8b"  # Default model, can be configured
+        self.ollama_base_url = (
+            os.environ.get("NGAME_OLLAMA_URL")
+            or os.environ.get("OLLAMA_HOST")
+            or "http://localhost:11434"
+        ).rstrip("/")
+        # Must match a tag from `ollama list`. Override without editing code:
+        #   export NGAME_OLLAMA_MODEL=qwen2.5:14b
+        self.model_name = (
+            os.environ.get("NGAME_OLLAMA_MODEL")
+            or os.environ.get("OLLAMA_MODEL")
+            or "llama3.1:8b"
+        )
         
-        logger.info(f"🤖 {self.name} initialized")
+        logger.info(f"🤖 {self.name} initialized (model={self.model_name})")
     
     def analyze_misappropriation_risks(self, account_mappings: List[Dict[str, Any]], taxonomy_file: str) -> Dict[str, Any]:
         """
         Analyze misappropriation risks using RAG/Ollama LLM.
         Implements Requirement 6 from Chart 2.
+
+        Opt-in deep-agent path: set USE_DEEP_AGENT=1 (or NGAME_USE_DEEP_AGENT=1).
+        Default remains this classic one-shot taxonomy → rating flow.
         """
         logger.info(f"🤖 {self.name}: Analyzing misappropriation risks with LLM")
+
+        try:
+            from ngame_deep_agent.runner import (
+                analyze_misappropriation_risks as deep_analyze,
+                is_deep_agent_enabled,
+            )
+        except Exception as import_err:
+            deep_analyze = None  # type: ignore
+            is_deep_agent_enabled = lambda: False  # type: ignore
+            logger.debug(f"{self.name}: deep-agent package unavailable ({import_err})")
+
+        if deep_analyze is not None and is_deep_agent_enabled():
+            logger.info(f"🤖 {self.name}: USE_DEEP_AGENT enabled — trying deep-agent path")
+            try:
+                deep_result = deep_analyze(
+                    account_mappings,
+                    taxonomy_file,
+                    llm_agent=self,
+                )
+                if deep_result.get("success"):
+                    return deep_result
+                logger.warning(
+                    f"⚠️ {self.name}: deep-agent path unsuccessful "
+                    f"({deep_result.get('error', 'unknown')}); falling back to classic"
+                )
+            except Exception as deep_err:
+                logger.warning(
+                    f"⚠️ {self.name}: deep-agent path error ({deep_err}); falling back to classic"
+                )
         
         try:
             # Load asset misappropriation taxonomy
@@ -71,6 +114,7 @@ class NGameLLMAnalysisAgent:
                 'matches': matches,
                 'risk_assessments': risk_assessments,
                 'overall_risk': overall_risk,
+                'judgment_path': 'classic',
                 'analysis_timestamp': datetime.now().isoformat()
             }
             
@@ -283,10 +327,17 @@ Focus on identifying specific misappropriation types from the taxonomy that coul
             }
             
         except Exception as e:
-            logger.error(f"❌ {self.name}: Error querying Ollama LLM: {e}")
+            err = str(e)
+            if "404" in err:
+                err = (
+                    f"{err} — model '{self.model_name}' not found on Ollama. "
+                    f"Run `ollama list`, then either `ollama pull {self.model_name}` "
+                    f"or `export NGAME_OLLAMA_MODEL=<tag-from-list>`."
+                )
+            logger.error(f"❌ {self.name}: Error querying Ollama LLM: {err}")
             return {
                 'success': False,
-                'error': str(e)
+                'error': err
             }
     
     def _check_ollama_status(self) -> bool:
@@ -312,9 +363,6 @@ Focus on identifying specific misappropriation types from the taxonomy that coul
         logger.info(f"📊 {self.name}: Parsing LLM response")
         
         try:
-            # Try to extract JSON from response
-            import re
-            
             # Look for JSON in the response
             json_match = re.search(r'\{.*\}', response, re.DOTALL)
             if json_match:

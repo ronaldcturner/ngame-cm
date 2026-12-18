@@ -221,7 +221,9 @@ Ollama runs **locally** on the surveillance computer. It powers the **LLM step**
 | **Training** (Days 1–30, `run_training_flow.py` or dashboard **Run Training Day**) | **No** — you can install Ollama after training works |
 | **Fraud / surveillance** (Day 31+, `run_fraud_analysis.py` or dashboard **Run Churn Analysis**) | **Yes** — without Ollama, churn/z-scores may still run but management warnings lack LLM narrative |
 
-**NGAME defaults** (in `ngame_llm_analysis_agent.py`): service `http://localhost:11434`, model name **`llama3.1:8b`**. The name you `ollama pull` must **exactly match** the `self.model_name = "..."` line in that file.
+**NGAME defaults** (in `ngame_llm_analysis_agent.py`): service `http://localhost:11434`, model name **`llama3.1:8b`**. The tag from `ollama pull` must match that default, or set **`NGAME_OLLAMA_MODEL`** to the NAME column from `ollama list` (no file edit).
+
+**Pilot only (teaming / test sites):** Leave **`USE_DEEP_AGENT` unset** for normal production behavior (classic Ollama judgment). To trial the optional deep-agent path (versioned playbooks under `ngame_deep_agent/` plus per-run files under `artifacts/runs/`), set `USE_DEEP_AGENT=1` in the shell or service environment before fraud analysis. See `ngame_deep_agent/README.md`. Customer installs should keep the switch off unless the app owner enables a pilot.
 
 #### 6.1 — Install the Ollama application
 
@@ -425,7 +427,9 @@ Ollama runs **locally** on the surveillance computer. It powers the **LLM step**
 | **Training** (Days 1–30, `run_training_flow.py` or dashboard **Run Training Day**) | **No** — install Ollama after training works |
 | **Fraud / surveillance** (Day 31+, `run_fraud_analysis.py` or dashboard **Run Churn Analysis**) | **Yes** — without Ollama, churn/z-scores may still run but management warnings lack LLM narrative |
 
-**NGAME defaults** (in `ngame_llm_analysis_agent.py`): service `http://localhost:11434`, model name **`llama3.1:8b`**. The name you `ollama pull` must **exactly match** the `self.model_name = "..."` line in that file.
+**NGAME defaults** (in `ngame_llm_analysis_agent.py`): service `http://localhost:11434`, model name **`llama3.1:8b`**. The tag from `ollama pull` must match that default, or set **`NGAME_OLLAMA_MODEL`** to the NAME column from `ollama list` (no file edit).
+
+**Pilot only (teaming / test sites):** Leave **`USE_DEEP_AGENT` unset** for normal production behavior (classic Ollama judgment). To trial the optional deep-agent path (versioned playbooks under `ngame_deep_agent/` plus per-run files under `artifacts/runs/`), set `USE_DEEP_AGENT=1` in the shell or service environment before fraud analysis. See `ngame_deep_agent/README.md`. Customer installs should keep the switch off unless the app owner enables a pilot.
 
 #### 6.1 — Install the Ollama application
 

@@ -40,6 +40,10 @@ Desktop.ini
 *.swp
 *.swo
 
+# ── Deep-agent per-case trails (policy stays in ngame_deep_agent/) ───────
+artifacts/runs/*/
+!artifacts/runs/.gitkeep
+
 # ── Generated runtime outputs ────────────────────────────────────────────
 NGAME_Fraud_Analysis*.json
 management_dashboard.json
